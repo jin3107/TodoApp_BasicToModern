@@ -40,7 +40,12 @@ namespace Todo.Infrastructure.Persistence.Repositories
             var totalCount = await query.CountAsync();
 
             var sorted = sortBy != null ? query.ApplySort(sortBy) : query.OrderBy(x => x.Name);
-            var items = await sorted.Skip((pageIndex - 1) * pageSize).Take(pageSize).ToListAsync();
+            // TodoListMapper derives TotalItems/CompletedItems from TodoItems, so they must be loaded.
+            var items = await sorted
+                .Skip((pageIndex - 1) * pageSize)
+                .Take(pageSize)
+                .Include(x => x.TodoItems)
+                .ToListAsync();
 
             return new PagedResult<TodoList> { Items = items, TotalCount = totalCount };
         }

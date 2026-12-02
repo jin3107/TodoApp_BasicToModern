@@ -20,6 +20,39 @@
       grid-template-columns: 340px 1fr;
       align-items: stretch;
       height: calc(100vh - 230px);
+      transition: grid-template-columns 0.2s ease;
+
+      &.collapsed {
+        grid-template-columns: 52px 1fr;
+      }
+    }
+  }
+
+  .cl-panel-title {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .cl-panel-collapsed {
+    align-items: center;
+    padding: 12px 6px;
+    gap: 14px;
+
+    @media (max-width: 1023px) {
+      flex-direction: row;
+      justify-content: flex-start;
+      padding: 8px 12px;
+    }
+
+    .cl-collapsed-icon {
+      font-size: 18px;
+      color: var(--color-text-muted, inherit);
+    }
+
+    .cl-collapsed-count {
+      font-size: 12px;
+      opacity: 0.7;
     }
   }
 

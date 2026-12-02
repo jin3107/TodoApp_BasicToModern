@@ -1,6 +1,8 @@
 import { useEffect, useState, useCallback } from "react";
-import { App, Button, Input } from "antd";
+import { App, Button, Input, Tooltip } from "antd";
 import {
+  MenuFoldOutlined,
+  MenuUnfoldOutlined,
   PlusOutlined,
   FolderOutlined,
   EditOutlined,
@@ -19,6 +21,7 @@ import TodoItems from "../TodoItems";
 import "./style.scss";
 
 const LISTS_PAGE_SIZE = 200;
+const COLLAPSED_STORAGE_KEY = "todo-lists-collapsed";
 
 interface TodoListData {
   id: string;
@@ -76,6 +79,14 @@ const TodoLists = () => {
   const [editingListId, setEditingListId] = useState<string | "new" | null>(null);
   const [listDraft, setListDraft] = useState<ListDraft>({ name: "", description: "" });
   const [submitting, setSubmitting] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => localStorage.getItem(COLLAPSED_STORAGE_KEY) === "1");
+
+  const toggleCollapsed = () => {
+    setCollapsed((prev) => {
+      localStorage.setItem(COLLAPSED_STORAGE_KEY, prev ? "0" : "1");
+      return !prev;
+    });
+  };
 
   useEffect(() => {
     const t = setTimeout(() => setSearchText(searchInput.trim()), 300);
@@ -226,12 +237,36 @@ const TodoLists = () => {
 
   return (
     <div className="todo-classical">
-      <div className="cl-grid">
+      <div className={`cl-grid ${collapsed ? "collapsed" : ""}`}>
+        {collapsed ? (
+          <div className="cl-panel cl-panel-collapsed">
+            <Tooltip title="Mở danh sách" placement="right">
+              <Button
+                type="text"
+                icon={<MenuUnfoldOutlined />}
+                aria-label="Mở danh sách"
+                onClick={toggleCollapsed}
+              />
+            </Tooltip>
+            <FolderOutlined className="cl-collapsed-icon" />
+            <span className="cl-collapsed-count">{todoLists.length}</span>
+          </div>
+        ) : (
         <div className="cl-panel">
           <div className="cl-panel-header">
-            <h3>
-              <FolderOutlined /> Danh sách
-            </h3>
+            <div className="cl-panel-title">
+              <Tooltip title="Thu gọn danh sách">
+                <Button
+                  type="text"
+                  icon={<MenuFoldOutlined />}
+                  aria-label="Thu gọn danh sách"
+                  onClick={toggleCollapsed}
+                />
+              </Tooltip>
+              <h3>
+                <FolderOutlined /> Danh sách
+              </h3>
+            </div>
             <Button type="primary" icon={<PlusOutlined />} onClick={startCreate}>
               Thêm danh sách
             </Button>
@@ -338,6 +373,7 @@ const TodoLists = () => {
             </div>
           )}
         </div>
+        )}
 
         <div className="cl-items-column">
           {selectedList ? (
