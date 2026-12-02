@@ -22,16 +22,15 @@ namespace Todo.API.Extensions
         public static IServiceCollection AddDatabaseConfiguration(this IServiceCollection services, IConfiguration configuration)
         {
             services.AddDbContext<ApplicationDbContext>(options =>
-                options.UseMySql(
+                options.UseNpgsql(
                     configuration.GetConnectionString("DefaultConnection"),
-                    new MySqlServerVersion(new Version(8, 0, 44)),
-                    mySqlOptions =>
+                    npgsqlOptions =>
                     {
-                        mySqlOptions.CommandTimeout(300);
-                        mySqlOptions.EnableRetryOnFailure(
+                        npgsqlOptions.CommandTimeout(300);
+                        npgsqlOptions.EnableRetryOnFailure(
                             maxRetryCount: 3,
                             maxRetryDelay: TimeSpan.FromSeconds(30),
-                            errorNumbersToAdd: null
+                            errorCodesToAdd: null
                         );
                     }
                 )

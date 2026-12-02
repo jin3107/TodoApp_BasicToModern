@@ -77,7 +77,7 @@ namespace Todo.Application.Implementations.TodoItems
                         {
                             case "Title":
                                 if (!string.IsNullOrEmpty(filter.Value))
-                                    predicate = predicate.And(x => x.Title.Contains(filter.Value));
+                                    predicate = predicate.And(x => x.Title.ToLower().Contains(filter.Value.ToLower()));
                                 break;
 
                             case "TodoListId":

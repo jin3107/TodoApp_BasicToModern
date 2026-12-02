@@ -78,7 +78,7 @@ namespace Todo.Application.Implementations.TodoLists
                         {
                             case "Name":
                                 if (!string.IsNullOrEmpty(filter.Value))
-                                    predicate = predicate.And(x => x.Name.Contains(filter.Value));
+                                    predicate = predicate.And(x => x.Name.ToLower().Contains(filter.Value.ToLower()));
                                 break;
 
                             default: break;

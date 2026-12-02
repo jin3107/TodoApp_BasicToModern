@@ -36,15 +36,14 @@ namespace Todo.Models.Data
             if (!optionsBuilder.IsConfigured)
             {
                 var appSetting = JsonConvert.DeserializeObject<AppSetting>(File.ReadAllText("appsettings.json"));
-                optionsBuilder.UseMySql(appSetting!.ConnectionString,
-                    new MySqlServerVersion(new Version(8, 0, 44)),
-                    mySQLOptions =>
+                optionsBuilder.UseNpgsql(appSetting!.ConnectionString,
+                    npgsqlOptions =>
                     {
-                        mySQLOptions.CommandTimeout(300);
-                        mySQLOptions.EnableRetryOnFailure(
+                        npgsqlOptions.CommandTimeout(300);
+                        npgsqlOptions.EnableRetryOnFailure(
                             maxRetryCount: 3,
                             maxRetryDelay: TimeSpan.FromSeconds(300),
-                            errorNumbersToAdd: null
+                            errorCodesToAdd: null
                         );
                     });
             }
