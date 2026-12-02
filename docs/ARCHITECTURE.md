@@ -9,7 +9,7 @@ flowchart TD
     A["Todo.API (Controller)"] --> B["Todo.Services (Business logic + Mapping)"]
     B --> C["Todo.Repositories (Repository)"]
     C --> D["Todo.Models (Entity + ApplicationDbContext)"]
-    D --> E[(MySQL)]
+    D --> E[(PostgreSQL)]
 ```
 
 Đặc điểm: 1 Controller → 1 Service → 1 Repository, thẳng hàng. `Todo.Models` gộp chung Entity + DbContext + Migrations, và Repository trả về entity thô. Vì vậy business logic vẫn "thấy" được kiểu EF, không có ranh giới rõ giữa "biết nghiệp vụ" và "biết công nghệ".
@@ -57,4 +57,4 @@ Không phải để "cho đẹp". Service cũ ôm quá nhiều trách nhiệm tr
 - Repository interface nằm ở `Todo.Application/Interfaces/Repositories/`, implementation ở `Todo.Infrastructure/Persistence/Repositories/`. Interface không được chứa kiểu EF (`DbSet<T>`, `IQueryable`).
 - Không gọi DbContext bên ngoài `Todo.Infrastructure/Persistence/`.
 
-Kiểm tra nhanh: nếu đổi MySQL sang cơ sở dữ liệu khác mà phải sửa ngoài `Todo.Infrastructure`, nghĩa là đang vi phạm quy tắc phụ thuộc.
+Kiểm tra nhanh: nếu đổi PostgreSQL sang cơ sở dữ liệu khác mà phải sửa ngoài `Todo.Infrastructure`, nghĩa là đang vi phạm quy tắc phụ thuộc.

@@ -4,7 +4,7 @@
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=111111)](https://react.dev/)
 [![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite&logoColor=ffffff)](https://vite.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=ffffff)](https://www.typescriptlang.org/)
-[![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=ffffff)](https://www.mysql.com/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?style=flat-square&logo=postgresql&logoColor=ffffff)](https://www.postgresql.org/)
 [![Redis](https://img.shields.io/badge/Redis-cache-DC382D?style=flat-square&logo=redis&logoColor=ffffff)](https://redis.io/)
 [![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE.txt)
 
@@ -48,7 +48,7 @@ Full release history: [CHANGELOG.md](CHANGELOG.md). Common issues and fixes: [do
 - Dashboard and Reports pages rebuilt with lightweight SVG/CSS charts (line, donut, bar) instead of a charting library.
 - Polished Login/Register pages with auth illustrations, compact registration form layout, and route preload hints.
 - Shared SCSS tokens, mixins, and layout utilities for cleaner frontend styling.
-- Docker-ready backend, frontend, MySQL, Redis, and Nginx setup.
+- Docker-ready backend, frontend, PostgreSQL, Redis, and Nginx setup.
 
 ## Tech Stack
 
@@ -69,7 +69,7 @@ Full release history: [CHANGELOG.md](CHANGELOG.md). Common issues and fixes: [do
 - ASP.NET Core Web API
 - ASP.NET Core Identity
 - Entity Framework Core
-- MySQL
+- PostgreSQL
 - Redis / Distributed Cache
 - Quartz.NET
 - MailKit
@@ -79,7 +79,7 @@ Full release history: [CHANGELOG.md](CHANGELOG.md). Common issues and fixes: [do
 
 - Docker Compose
 - Nginx reverse proxy
-- MySQL 8
+- PostgreSQL 16
 - Redis 7
 
 ## Architecture
@@ -147,7 +147,7 @@ TodoApp_BasicToModern/
 
 - .NET 8 SDK
 - Node.js 18 or newer
-- MySQL 8
+- PostgreSQL 16 (or a hosted Postgres such as Supabase)
 - Redis 7, optional but recommended for report caching
 - Docker Desktop, optional
 

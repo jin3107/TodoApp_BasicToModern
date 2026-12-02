@@ -15,7 +15,7 @@ services:
     environment:
       ASPNETCORE_ENVIRONMENT: Production
       ASPNETCORE_URLS: http://0.0.0.0:8080
-      ConnectionStrings__DefaultConnection: Server=mysql;Port=3306;Database=${MYSQL_DATABASE:-TodoApp_BToM};User=${MYSQL_USER:-dev};Password=${MYSQL_PASSWORD:-Dev@123}
+      ConnectionStrings__DefaultConnection: Host=postgres;Port=5432;Database=${POSTGRES_DB:-TodoApp_BToM};Username=${POSTGRES_USER:-dev};Password=${POSTGRES_PASSWORD:-Dev@123}
       ConnectionStrings__RedisConnection: redis:6379,password=${REDIS_PASSWORD:-DevRedis@123},abortConnect=false
       RedisSettings__Enabled: "true"
       Jwt__Key: ${JWT_KEY}
@@ -32,7 +32,7 @@ services:
       Bootstrap__AdminPassword: ${BOOTSTRAP_ADMIN_PASSWORD}
     restart: unless-stopped
     depends_on:
-      - mysql
+      - postgres
       - redis
 
   frontend:
@@ -46,21 +46,19 @@ services:
       - "80"
     restart: unless-stopped
 
-  mysql:
-    image: mysql:8.0
-    container_name: todoapp-mysql
+  postgres:
+    image: postgres:16-alpine
+    container_name: todoapp-postgres
     networks:
       - todoapp-network
     ports:
-      - "127.0.0.1:3307:3306"
+      - "127.0.0.1:5433:5432"
     environment:
-      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-Root@123}
-      MYSQL_DATABASE: ${MYSQL_DATABASE:-TodoApp_BToM}
-      MYSQL_USER: ${MYSQL_USER:-dev}
-      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-Dev@123}
+      POSTGRES_DB: ${POSTGRES_DB:-TodoApp_BToM}
+      POSTGRES_USER: ${POSTGRES_USER:-dev}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-Dev@123}
     volumes:
-      - mysql-data:/var/lib/mysql
-      - ./mysql/init:/docker-entrypoint-initdb.d
+      - postgres-data:/var/lib/postgresql/data
     restart: unless-stopped
 
   redis:
@@ -98,5 +96,5 @@ networks:
     driver: bridge
 
 volumes:
-  mysql-data:
+  postgres-data:
   redis-data:
