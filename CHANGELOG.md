@@ -4,6 +4,7 @@ All notable changes to this project are documented here. See the main [README](R
 
 ## Unreleased
 
+- Show the app version and short commit SHA in a footer on the web app (`package.json` version + CI commit SHA, injected by Vite).
 - Switched persistence from MySQL (Pomelo) to PostgreSQL (Npgsql). Migrations were regenerated as a single `InitialCreate`; existing MySQL databases are not migrated in place.
 - Fixed todo list cards always showing `0/0` items (item counts were never loaded).
 - Added a collapsible lists panel on the Todo Lists page.

@@ -151,6 +151,13 @@
     min-height: calc(100vh - 60px);
     padding-top: 40px;
     background: t.$color-page;
+
+    .app-version {
+      padding: 24px 0 16px;
+      text-align: center;
+      font-size: 12px;
+      color: t.$color-text-muted;
+    }
   }
 
   @include m.respond-down(t.$screen-md) {

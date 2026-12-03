@@ -175,6 +175,10 @@ const MainLayout = () => {
       <Layout>
         <Content className="content">
           <Outlet />
+          <footer className="app-version">
+            v{__APP_VERSION__}
+            {__APP_COMMIT__ ? ` · ${__APP_COMMIT__}` : ''}
+          </footer>
         </Content>
       </Layout>
     </Layout>
