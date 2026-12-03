@@ -57,7 +57,15 @@ namespace Todo.Infrastructure
             services.AddScoped<IBlacklistedTokenRepository, BlacklistedTokenRepository>();
             services.AddScoped<IOtpCodeRepository, OtpCodeRepository>();
 
-            services.AddScoped<IEmailService, EmailService>();
+            // EmailSettings:Provider = "Smtp" (default) or "Brevo" (HTTPS API, for hosts that block SMTP).
+            if (string.Equals(configuration["EmailSettings:Provider"], "Brevo", StringComparison.OrdinalIgnoreCase))
+            {
+                services.AddScoped<IEmailService, BrevoEmailService>();
+            }
+            else
+            {
+                services.AddScoped<IEmailService, EmailService>();
+            }
 
             services.AddScoped<IUserService, UserService>();
 

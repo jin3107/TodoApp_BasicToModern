@@ -56,12 +56,20 @@ namespace Todo.Infrastructure.Implementations.Authentication
                 {
                     _logger.LogWarning("IP mismatch for {Email}: last={Last} current={Current}",
                         user.Email, user.LastLoginIp, ipAddress);
-                    await _emailService.SendEmailAsync(
-                        user.Email!,
-                        "Warning: Login from new IP",
-                        $"Refresh token detected from new IP: {ipAddress}\n" +
-                        $"Last logged-in IP: {user.LastLoginIp}\n" +
-                        $"If it's not you, change your password immediately.");
+                    // Best-effort: a mail outage must not break token refresh.
+                    try
+                    {
+                        await _emailService.SendEmailAsync(
+                            user.Email!,
+                            "Warning: Login from new IP",
+                            $"Refresh token detected from new IP: {ipAddress}\n" +
+                            $"Last logged-in IP: {user.LastLoginIp}\n" +
+                            $"If it's not you, change your password immediately.");
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogWarning(ex, "Could not send new-IP warning email to {Email}", user.Email);
+                    }
                 }
 
                 tokenEntity.IsRevoked = true;
