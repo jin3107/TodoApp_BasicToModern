@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from "react";
+import { useEffect, useState, useCallback, useRef } from "react";
 import { App, Button, Input, Tooltip } from "antd";
 import {
   MenuFoldOutlined,
@@ -81,6 +81,8 @@ const TodoLists = () => {
   const [submitting, setSubmitting] = useState(false);
   const [collapsed, setCollapsed] = useState(() => localStorage.getItem(COLLAPSED_STORAGE_KEY) === "1");
 
+  const itemsColumnRef = useRef<HTMLDivElement>(null);
+
   const toggleCollapsed = () => {
     setCollapsed((prev) => {
       localStorage.setItem(COLLAPSED_STORAGE_KEY, prev ? "0" : "1");
@@ -128,6 +130,12 @@ const TodoLists = () => {
   }, [loadTodoLists, searchText]);
 
   const selectedList = todoLists.find((l) => l.id === selectedListId);
+
+  // On phones the items sit below the lists panel, so bring them into view after picking a list.
+  useEffect(() => {
+    if (!selectedListId || !window.matchMedia("(max-width: 1023px)").matches) return;
+    itemsColumnRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }, [selectedListId]);
 
   const startCreate = () => {
     setEditingListId("new");
@@ -375,7 +383,7 @@ const TodoLists = () => {
         </div>
         )}
 
-        <div className="cl-items-column">
+        <div className={`cl-items-column ${selectedList ? "has-selection" : ""}`} ref={itemsColumnRef}>
           {selectedList ? (
             <TodoItems
               key={selectedList.id}
@@ -386,7 +394,7 @@ const TodoLists = () => {
           ) : (
             <div className="cl-panel cl-no-selection">
               <FolderOutlined style={{ fontSize: 32 }} />
-              <p>Chọn một danh sách bên trái để xem công việc.</p>
+              <p>Chọn một danh sách để xem công việc.</p>
             </div>
           )}
         </div>
