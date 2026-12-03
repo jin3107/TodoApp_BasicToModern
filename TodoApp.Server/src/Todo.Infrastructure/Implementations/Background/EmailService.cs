@@ -40,7 +40,8 @@ namespace Todo.Infrastructure.Implementations.Background
                 };
                 message.Body = bodyBuilder.ToMessageBody();
 
-                using var client = new SmtpClient();
+                // MailKit defaults to 120 s; fail fast when the SMTP host is unreachable.
+                using var client = new SmtpClient { Timeout = 15_000 };
                 await client.ConnectAsync(SmtpServer, SmtpPort, SecureSocketOptions.StartTls);
                 await client.AuthenticateAsync(SmtpUsername, SmtpPassword);
                 await client.SendAsync(message);

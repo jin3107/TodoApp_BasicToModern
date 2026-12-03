@@ -265,6 +265,20 @@ dotnet user-secrets set "EmailSettings:FromName" "TodoApp"
 dotnet user-secrets set "EmailSettings:RecipientEmail" "recipient@example.com"
 ```
 
+#### Hosts that block SMTP (e.g. Render free tier)
+
+Outbound SMTP ports (25/465/587) are blocked there, so `smtp.gmail.com` times out. Use the Brevo HTTPS API instead by setting these environment variables on the service:
+
+| Variable | Value |
+|----------|-------|
+| `EmailSettings__Provider` | `Brevo` |
+| `EmailSettings__BrevoApiKey` | API key from Brevo (SMTP & API → API Keys) |
+| `EmailSettings__FromEmail` | A sender verified in Brevo (Senders & IP) |
+| `EmailSettings__FromName` | `TodoApp` |
+| `EmailSettings__RecipientEmail` | Recipient of the scheduled reports |
+
+Leaving `EmailSettings__Provider` unset keeps the SMTP behaviour above.
+
 ## Docker
 
 ### Quick start (prebuilt images, only Docker required)
