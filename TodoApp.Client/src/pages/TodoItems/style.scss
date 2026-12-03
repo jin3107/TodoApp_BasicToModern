@@ -34,6 +34,27 @@
       font-size: 26px;
       font-variant-numeric: tabular-nums;
     }
+
+    // Phones: the three stats share one row instead of wrapping into 2 + 1.
+    @media (max-width: 1023px) {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+
+      .cl-stat-card {
+        min-width: 0;
+        padding: 10px;
+      }
+
+      .cl-stat-kicker {
+        font-size: 9px;
+        letter-spacing: 0.06em;
+      }
+
+      .cl-stat-value {
+        font-size: 22px;
+      }
+    }
   }
 
   .cl-items-toolbar {

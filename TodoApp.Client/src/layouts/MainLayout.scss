@@ -182,7 +182,9 @@
   }
 
   .drawer-change-password {
+    justify-content: flex-start;
     text-align: left;
+    padding-inline: 16px;
   }
 
   .drawer-logout {

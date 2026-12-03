@@ -60,6 +60,19 @@
     display: flex;
     flex-direction: column;
     min-height: 0;
+    scroll-margin-top: 76px; // sticky header height + breathing room (used when jumping to the items on phones)
+
+    // Phones: once a list is picked, the items panel fills the screen. This also keeps the page tall
+    // enough for the jump-to-items scroll to land even before the items have finished loading.
+    &.has-selection {
+      @media (max-width: 1023px) {
+        min-height: calc(100dvh - 90px);
+
+        > .cl-panel {
+          flex: 1;
+        }
+      }
+    }
 
     @media (min-width: 1024px) {
       height: 100%;
@@ -101,6 +114,21 @@
       text-overflow: ellipsis;
 
       .anticon { color: var(--color-accent); flex: none; }
+    }
+
+    // Phones: let the list name wrap onto its own row and give the action button the full width,
+    // instead of clipping the title next to the button.
+    @media (max-width: 1023px) {
+      h2 {
+        flex: 1 1 100%;
+        white-space: normal;
+        overflow: visible;
+        overflow-wrap: anywhere;
+      }
+
+      h2 + .ant-btn {
+        flex: 1 1 100%;
+      }
     }
   }
 
@@ -151,6 +179,20 @@
       flex: 1;
       max-height: none;
     }
+
+    // Phones: keep the lists panel short so the items below stay within reach.
+    @media (max-width: 1023px) {
+      max-height: 34vh;
+    }
+  }
+
+  // Phones: items scroll with the page instead of in a nested scroll area.
+  .cl-items-panel .cl-rows.cl-item-cards {
+    @media (max-width: 1023px) {
+      max-height: none;
+      overflow: visible;
+      padding-right: 0;
+    }
   }
 
   .cl-list-row {
@@ -176,6 +218,7 @@
       gap: 8px;
 
       h5 {
+        margin: 0;
         font-size: 15.5px;
         flex: 1;
         min-width: 0;
