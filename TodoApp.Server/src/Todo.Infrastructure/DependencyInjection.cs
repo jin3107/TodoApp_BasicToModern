@@ -57,7 +57,7 @@ namespace Todo.Infrastructure
             services.AddScoped<IBlacklistedTokenRepository, BlacklistedTokenRepository>();
             services.AddScoped<IOtpCodeRepository, OtpCodeRepository>();
 
-            // EmailSettings:Provider = "Smtp" (default), "Brevo" or "Mailjet" (HTTPS APIs, for hosts that block SMTP).
+            // EmailSettings:Provider = "Smtp" (default), "Brevo", "Mailjet" or "Gmail" (HTTPS APIs, for hosts that block SMTP).
             var emailProvider = configuration["EmailSettings:Provider"];
             if (string.Equals(emailProvider, "Brevo", StringComparison.OrdinalIgnoreCase))
             {
@@ -66,6 +66,10 @@ namespace Todo.Infrastructure
             else if (string.Equals(emailProvider, "Mailjet", StringComparison.OrdinalIgnoreCase))
             {
                 services.AddScoped<IEmailService, MailjetEmailService>();
+            }
+            else if (string.Equals(emailProvider, "Gmail", StringComparison.OrdinalIgnoreCase))
+            {
+                services.AddScoped<IEmailService, GmailEmailService>();
             }
             else
             {

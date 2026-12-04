@@ -10,6 +10,7 @@ using Todo.Models.Entities;
 using Todo.Application.Interfaces.Authentication;
 using Todo.Application.Interfaces.Background;
 using Todo.Application.Interfaces.Repositories;
+using Todo.Infrastructure.Implementations.Background;
 
 namespace Todo.Infrastructure.Implementations.Authentication
 {
@@ -58,8 +59,13 @@ namespace Todo.Infrastructure.Implementations.Authentication
                     ? "Confirm your TodoApp password change."
                     : "Verify your TodoApp account";
 
+                var heading = request.Purpose == OtpPurpose.ChangePassword
+                    ? "Mã xác nhận đổi mật khẩu TodoApp của bạn"
+                    : "Mã xác minh tài khoản TodoApp của bạn";
+
                 await _emailService.SendEmailAsync(email, subject,
-                    $"Your OTP code is: {otp}\nThe code is valid for 5 minutes.");
+                    $"Your OTP code is: {otp}\nThe code is valid for 5 minutes.",
+                    OtpEmailTemplate.Build(heading, otp, 5));
 
                 return result.BuildResult(new SendOtpResponse
                 {

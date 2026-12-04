@@ -25,7 +25,7 @@ namespace Todo.Infrastructure.Implementations.Background
             _configuration = configuration;
         }
 
-        public async Task SendEmailAsync(string to, string subject, string body)
+        public async Task SendEmailAsync(string to, string subject, string body, string? htmlBody = null)
         {
             try
             {
@@ -43,7 +43,7 @@ namespace Todo.Infrastructure.Implementations.Background
                         to = new[] { new { email = to } },
                         subject,
                         textContent = body,
-                        htmlContent = body.Replace("\n", "<br/>")
+                        htmlContent = htmlBody ?? body.Replace("\n", "<br/>")
                     })
                 };
                 request.Headers.Add("api-key", apiKey);

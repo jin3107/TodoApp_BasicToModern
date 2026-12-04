@@ -25,7 +25,7 @@ namespace Todo.Infrastructure.Implementations.Background
         private string FromEmail => _configuration["EmailSettings:FromEmail"]!;
         private string FromName => _configuration["EmailSettings:FromName"]!;
 
-        public async Task SendEmailAsync(string to, string subject, string body)
+        public async Task SendEmailAsync(string to, string subject, string body, string? htmlBody = null)
         {
             try
             {
@@ -36,7 +36,7 @@ namespace Todo.Infrastructure.Implementations.Background
                 var bodyBuilder = new BodyBuilder
                 {
                     TextBody = body,
-                    HtmlBody = body.Replace("\n", "<br/>")
+                    HtmlBody = htmlBody ?? body.Replace("\n", "<br/>")
                 };
                 message.Body = bodyBuilder.ToMessageBody();
 

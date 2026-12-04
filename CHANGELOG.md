@@ -4,6 +4,7 @@ All notable changes to this project are documented here. See the main [README](R
 
 ## Unreleased
 
+- Added a Gmail API email provider (`EmailSettings:Provider=Gmail`) and an HTML OTP email with the code shown as large digit boxes.
 - Added a Mailjet email provider (`EmailSettings:Provider=Mailjet`) alongside SMTP and Brevo.
 - Registration now rolls back the new user when the confirmation email cannot be sent, so the email can be registered again.
 - Added anonymous `GET /healthz` liveness endpoint for uptime pingers (keeps the free Render instance awake) and the platform health check.
