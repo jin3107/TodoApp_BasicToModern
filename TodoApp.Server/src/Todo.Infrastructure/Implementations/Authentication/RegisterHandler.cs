@@ -57,27 +57,42 @@ namespace Todo.Infrastructure.Implementations.Authentication
                 if (!createResult.Succeeded)
                     return result.BuildError(string.Join(", ", createResult.Errors.Select(e => e.Description)));
 
-                if (!await _roleManager.RoleExistsAsync("User"))
-                    await _roleManager.CreateAsync(new IdentityRole("User"));
-                await _userManager.AddToRoleAsync(user, "User");
-
-                var otp = GenerateOtp();
-                await _otpCodeRepository.InvalidatePreviousAsync(email, OtpPurpose.VerifyEmail);
-                await _otpCodeRepository.AddAsync(new OtpCode
+                try
                 {
-                    Email = email,
-                    Code = otp,
-                    Purpose = OtpPurpose.VerifyEmail,
-                    ExpiresAt = DateTime.UtcNow.AddMinutes(5),
-                    IsUsed = false,
-                    AttemptCount = 0,
-                    CreatedOn = DateTime.UtcNow
-                });
+                    if (!await _roleManager.RoleExistsAsync("User"))
+                        await _roleManager.CreateAsync(new IdentityRole("User"));
+                    await _userManager.AddToRoleAsync(user, "User");
 
-                await _emailService.SendEmailAsync(
-                    email,
-                    "Confirm TodoApp account",
-                    $"Your OTP code is: {otp}\nThe code is valid for 5 minutes.");
+                    var otp = GenerateOtp();
+                    await _otpCodeRepository.InvalidatePreviousAsync(email, OtpPurpose.VerifyEmail);
+                    await _otpCodeRepository.AddAsync(new OtpCode
+                    {
+                        Email = email,
+                        Code = otp,
+                        Purpose = OtpPurpose.VerifyEmail,
+                        ExpiresAt = DateTime.UtcNow.AddMinutes(5),
+                        IsUsed = false,
+                        AttemptCount = 0,
+                        CreatedOn = DateTime.UtcNow
+                    });
+
+                    await _emailService.SendEmailAsync(
+                        email,
+                        "Confirm TodoApp account",
+                        $"Your OTP code is: {otp}\nThe code is valid for 5 minutes.");
+                }
+                catch (Exception ex)
+                {
+                    // Roll back the half-registered account; otherwise the email is stuck as
+                    // "already exists" with no OTP, and the user can neither retry nor verify.
+                    _logger.LogError(ex, "Register failed after creating user {Email}; rolling back", email);
+                    var deleteResult = await _userManager.DeleteAsync(user);
+                    if (!deleteResult.Succeeded)
+                        _logger.LogError("Rollback failed for {Email}: {Errors}", email,
+                            string.Join(", ", deleteResult.Errors.Select(e => e.Description)));
+
+                    return result.BuildError("Could not send the confirmation email. Please try again later.");
+                }
 
                 return result.BuildResult(new RegisterResponse
                 {
