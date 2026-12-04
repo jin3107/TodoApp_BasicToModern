@@ -277,6 +277,8 @@ Outbound SMTP ports (25/465/587) are blocked there, so `smtp.gmail.com` times ou
 | `EmailSettings__FromName` | `TodoApp` |
 | `EmailSettings__RecipientEmail` | Recipient of the scheduled reports |
 
+Mailjet is also supported: set `EmailSettings__Provider` to `Mailjet` and provide `EmailSettings__MailjetApiKey`, `EmailSettings__MailjetSecretKey` and a `EmailSettings__FromEmail` that is a validated sender in Mailjet (Account settings → Senders & domains), plus `FromName` and `RecipientEmail` as above.
+
 Leaving `EmailSettings__Provider` unset keeps the SMTP behaviour above.
 
 ## Docker
