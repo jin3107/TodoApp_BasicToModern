@@ -11,6 +11,7 @@ using Todo.Models.Entities;
 using Todo.Application.Interfaces.Authentication;
 using Todo.Application.Interfaces.Background;
 using Todo.Application.Interfaces.Repositories;
+using Todo.Infrastructure.Implementations.Background;
 
 namespace Todo.Infrastructure.Implementations.Authentication
 {
@@ -79,7 +80,8 @@ namespace Todo.Infrastructure.Implementations.Authentication
                     await _emailService.SendEmailAsync(
                         email,
                         "Confirm TodoApp account",
-                        $"Your OTP code is: {otp}\nThe code is valid for 5 minutes.");
+                        $"Your OTP code is: {otp}\nThe code is valid for 5 minutes.",
+                        OtpEmailTemplate.Build("Mã xác minh tài khoản TodoApp của bạn", otp, 5));
                 }
                 catch (Exception ex)
                 {

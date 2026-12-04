@@ -27,7 +27,7 @@ namespace Todo.Infrastructure.Implementations.Background
             _configuration = configuration;
         }
 
-        public async Task SendEmailAsync(string to, string subject, string body)
+        public async Task SendEmailAsync(string to, string subject, string body, string? htmlBody = null)
         {
             try
             {
@@ -51,7 +51,7 @@ namespace Todo.Infrastructure.Implementations.Background
                                 To = new[] { new { Email = to } },
                                 Subject = subject,
                                 TextPart = body,
-                                HtmlPart = body.Replace("\n", "<br/>")
+                                HtmlPart = htmlBody ?? body.Replace("\n", "<br/>")
                             }
                         }
                     })

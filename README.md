@@ -279,6 +279,8 @@ Outbound SMTP ports (25/465/587) are blocked there, so `smtp.gmail.com` times ou
 
 Mailjet is also supported: set `EmailSettings__Provider` to `Mailjet` and provide `EmailSettings__MailjetApiKey`, `EmailSettings__MailjetSecretKey` and a `EmailSettings__FromEmail` that is a validated sender in Mailjet (Account settings → Senders & domains), plus `FromName` and `RecipientEmail` as above.
 
+Gmail API is also supported (mail is sent by Google as your own Gmail account, so a `gmail.com` sender passes SPF/DKIM): set `EmailSettings__Provider` to `Gmail` and provide `EmailSettings__GmailClientId`, `EmailSettings__GmailClientSecret`, `EmailSettings__GmailRefreshToken` (OAuth scope `https://www.googleapis.com/auth/gmail.send` only) and `EmailSettings__FromEmail` equal to the authorised Gmail address. Messages appear in that account's Sent folder, and Gmail's daily sending limits apply.
+
 Leaving `EmailSettings__Provider` unset keeps the SMTP behaviour above.
 
 ## Docker
