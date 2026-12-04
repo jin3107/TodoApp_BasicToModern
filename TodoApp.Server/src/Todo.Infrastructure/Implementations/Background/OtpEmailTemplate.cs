@@ -36,6 +36,11 @@ namespace Todo.Infrastructure.Implementations.Background
       </td>
     </tr>
     <tr>
+      <td style=""padding:12px 28px 0 28px;color:#5f6368;font-size:13px;"">
+        Nhấp đúp vào mã để sao chép: <strong style=""color:#1f1f1f;font-size:15px;user-select:all;"">{WebUtility.HtmlEncode(code)}</strong>
+      </td>
+    </tr>
+    <tr>
       <td style=""padding:16px 28px 28px 28px;color:#5f6368;font-size:13px;line-height:1.5;"">
         Mã có hiệu lực trong {validMinutes} phút. Nếu bạn không yêu cầu mã này, hãy bỏ qua email này và không chia sẻ mã cho bất kỳ ai.
       </td>

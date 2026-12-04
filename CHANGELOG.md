@@ -4,6 +4,7 @@ All notable changes to this project are documented here. See the main [README](R
 
 ## Unreleased
 
+- OTP email now also shows the code as one plain line that can be copied with a double-click.
 - Added a Gmail API email provider (`EmailSettings:Provider=Gmail`) and an HTML OTP email with the code shown as large digit boxes.
 - Added a Mailjet email provider (`EmailSettings:Provider=Mailjet`) alongside SMTP and Brevo.
 - Registration now rolls back the new user when the confirmation email cannot be sent, so the email can be registered again.
