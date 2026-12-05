@@ -13,12 +13,14 @@ namespace Todo.Infrastructure.Persistence.Migrations
             migrationBuilder.AlterColumn<string>(
                 name: "Token",
                 table: "BlacklistedTokens",
-                type: "character varying(2048)",
+                type: "varchar(2048)",
                 maxLength: 2048,
                 nullable: false,
                 oldClrType: typeof(string),
-                oldType: "character varying(500)",
-                oldMaxLength: 500);
+                oldType: "varchar(500)",
+                oldMaxLength: 500)
+                .Annotation("MySql:CharSet", "utf8mb4")
+                .OldAnnotation("MySql:CharSet", "utf8mb4");
         }
 
         /// <inheritdoc />
@@ -27,12 +29,14 @@ namespace Todo.Infrastructure.Persistence.Migrations
             migrationBuilder.AlterColumn<string>(
                 name: "Token",
                 table: "BlacklistedTokens",
-                type: "character varying(500)",
+                type: "varchar(500)",
                 maxLength: 500,
                 nullable: false,
                 oldClrType: typeof(string),
-                oldType: "character varying(2048)",
-                oldMaxLength: 2048);
+                oldType: "varchar(2048)",
+                oldMaxLength: 2048)
+                .Annotation("MySql:CharSet", "utf8mb4")
+                .OldAnnotation("MySql:CharSet", "utf8mb4");
         }
     }
 }

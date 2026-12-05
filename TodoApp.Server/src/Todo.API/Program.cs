@@ -7,10 +7,6 @@ using Todo.API.Extensions;
 using Todo.Infrastructure;
 using Serilog;
 
-// Keep DateTime -> "timestamp without time zone" mapping (same semantics as MySQL datetime(6));
-// avoids Npgsql rejecting Kind=Unspecified/Local values coming from API clients.
-AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
-
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Host.UseDefaultServiceProvider(options =>
