@@ -1,0 +1,2 @@
+# Shell scripts are executed inside Linux containers: CRLF line endings would break them.
+* text eol=lf
