@@ -4,6 +4,8 @@ All notable changes to this project are documented here. See the main [README](R
 
 ## Unreleased
 
+- Web app redesign (dark-first, dev-tool style): new design tokens (dark by default with a light theme toggle that persists), Inter typography with monospace numbers, indigo accent, softer radii, translucent sticky header with pill navigation, restyled Login (no illustration, accent glow background), Todo Lists and Todo Items pages, and theme-adaptive priority/status tags. Other pages inherit the new theme.
+- Mobile Todo Lists page: the collapsed lists bar now shows a "Danh sách" label, the list count and the selected list's name; the selected list has a stronger highlight; long list names wrap to two lines; edit/delete actions are always visible on touch screens and have larger tap targets; the lists area is taller.
 - Added `infra/mysql`: a standalone, production-like MySQL 8.0 Docker Compose stack (TLS-only, per-project least-privilege users, hardened container, tuned InnoDB, binlog, slow-query log, daily verified backups, restore script) for staging and hand-over rehearsals.
 - Register and Change Password screens now tell users to check the Spam folder if the OTP email does not arrive.
 - OTP email now also shows the code as one plain line that can be copied with a double-click.

@@ -3,7 +3,6 @@ import { Button } from 'antd';
 import { MoonOutlined, SunOutlined } from '@ant-design/icons';
 import { useAppTheme } from '../commons/ThemeContext';
 import { ChecklistLogo } from '../components';
-import authIllustration from '../assets/auth-illustration.png';
 import './AuthShell.scss';
 
 interface AuthShellProps {
@@ -26,10 +25,7 @@ const AuthShell = ({ children }: AuthShellProps) => {
         <ChecklistLogo size={24} />
         <span>TodoApp</span>
       </div>
-      <div className="auth-shell__row">
-        <img className="auth-shell__image" src={authIllustration} alt="Minh họa quản lý công việc" />
-        <div className="auth-shell__panel">{children}</div>
-      </div>
+      <div className="auth-shell__panel">{children}</div>
     </main>
   );
 };

@@ -27,7 +27,7 @@
 }
 
 @mixin card-surface {
-  border-radius: t.$radius-md;
+  border-radius: t.$radius-lg;
   border: 1px solid t.$color-border;
   box-shadow: t.$shadow-card;
 }

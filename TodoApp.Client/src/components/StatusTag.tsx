@@ -9,7 +9,7 @@ interface StatusTagProps {
 export const StatusTag = ({ isCompleted, isOverdue }: StatusTagProps) => {
   if (isCompleted) {
     return (
-      <Tag icon={<CheckCircleOutlined />} color="#a06f24">
+      <Tag icon={<CheckCircleOutlined />} color="success">
         Hoàn thành
       </Tag>
     );
@@ -17,7 +17,7 @@ export const StatusTag = ({ isCompleted, isOverdue }: StatusTagProps) => {
 
   if (isOverdue) {
     return (
-      <Tag icon={<WarningOutlined />} color="#5a3b0a">
+      <Tag icon={<WarningOutlined />} color="error">
         Quá hạn
       </Tag>
     );
