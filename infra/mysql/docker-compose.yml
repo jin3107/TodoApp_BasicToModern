@@ -1,0 +1,121 @@
+# Production-like MySQL 8.0 stack (staging / small self-hosted production).
+# Usage: see README.md. Quick start:
+#   ./scripts/gen-secrets.sh && cp .env.example .env && docker compose up -d
+name: mysql-prod
+
+services:
+  mysql:
+    image: mysql:${MYSQL_VERSION:-8.0.44}
+    container_name: mysql-prod
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD_FILE: /run/secrets/mysql_root_password
+      # Without this the official image also creates root@'%', i.e. remote root login.
+      MYSQL_ROOT_HOST: localhost
+      TZ: ${TZ:-Asia/Ho_Chi_Minh}
+    # Publish on loopback only by default. Reach it remotely through an SSH tunnel / VPN,
+    # never by exposing 3306 to the Internet (see README "Remote access").
+    ports:
+      - "${MYSQL_BIND_ADDR:-127.0.0.1}:${MYSQL_PORT:-3307}:3306"
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./conf/mysql.cnf:/etc/mysql/conf.d/90-prod.cnf:ro
+      - ./initdb:/docker-entrypoint-initdb.d:ro
+    secrets:
+      - mysql_root_password
+      - mysql_backup_password
+    networks:
+      - mysql-net
+
+    # --- Container hardening ---
+    read_only: true
+    tmpfs:
+      - /tmp
+      - /var/run/mysqld:uid=999,gid=999,mode=0755
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:            # the entrypoint chowns the data dir, then drops to the mysql user
+      - CHOWN
+      - DAC_OVERRIDE
+      - FOWNER
+      - SETGID
+      - SETUID
+
+    # --- Resource limits (keep innodb_buffer_pool_size in conf/mysql.cnf at ~50% of mem_limit) ---
+    mem_limit: ${MYSQL_MEM_LIMIT:-2g}
+    memswap_limit: ${MYSQL_MEM_LIMIT:-2g}   # same as mem_limit => no swap
+    cpus: ${MYSQL_CPUS:-2}
+    pids_limit: 1024
+    ulimits:
+      nofile:
+        soft: 65535
+        hard: 65535
+    stop_grace_period: 120s                 # let InnoDB shut down cleanly
+
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$(cat /run/secrets/mysql_root_password)\" mysqladmin ping --silent -uroot"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "5"
+
+  # Daily logical backups of every database the backup user can see (one dump per database).
+  backup:
+    image: mysql:${MYSQL_VERSION:-8.0.44}
+    container_name: mysql-prod-backup
+    restart: unless-stopped
+    entrypoint: ["bash", "/backup/backup.sh"]
+    depends_on:
+      mysql:
+        condition: service_healthy
+    environment:
+      MYSQL_HOST: mysql
+      BACKUP_INTERVAL_HOURS: ${BACKUP_INTERVAL_HOURS:-24}
+      BACKUP_RETENTION_DAYS: ${BACKUP_RETENTION_DAYS:-7}
+      BACKUP_RUN_ONCE: ${BACKUP_RUN_ONCE:-0}
+      TZ: ${TZ:-Asia/Ho_Chi_Minh}
+    volumes:
+      - ./backup/backup.sh:/backup/backup.sh:ro
+      - mysql-backups:/backups
+    secrets:
+      - mysql_backup_password
+    networks:
+      - mysql-net
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    cap_add:
+      - DAC_OVERRIDE    # read the secret file
+    mem_limit: 256m
+    cpus: 0.5
+    logging:
+      driver: json-file
+      options:
+        max-size: "5m"
+        max-file: "3"
+
+networks:
+  # Other stacks join this network (external: true) and reach the database as host "mysql".
+  mysql-net:
+    name: mysql-net
+
+volumes:
+  mysql-data:
+  mysql-backups:
+
+secrets:
+  mysql_root_password:
+    file: ./secrets/mysql_root_password.txt
+  mysql_backup_password:
+    file: ./secrets/mysql_backup_password.txt

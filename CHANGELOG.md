@@ -4,6 +4,7 @@ All notable changes to this project are documented here. See the main [README](R
 
 ## Unreleased
 
+- Added `infra/mysql`: a standalone, production-like MySQL 8.0 Docker Compose stack (TLS-only, per-project least-privilege users, hardened container, tuned InnoDB, binlog, slow-query log, daily verified backups, restore script) for staging and hand-over rehearsals.
 - Register and Change Password screens now tell users to check the Spam folder if the OTP email does not arrive.
 - OTP email now also shows the code as one plain line that can be copied with a double-click.
 - Added a Gmail API email provider (`EmailSettings:Provider=Gmail`) and an HTML OTP email with the code shown as large digit boxes.

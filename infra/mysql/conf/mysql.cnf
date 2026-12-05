@@ -1,0 +1,56 @@
+# Production-like MySQL 8.0 settings. Sized for a 2 GB container (see MYSQL_MEM_LIMIT).
+# Settings fixed at first initialisation (lower_case_table_names, charset of system tables)
+# cannot be changed later without re-creating the data volume.
+
+[client]
+default-character-set = utf8mb4
+
+[mysqld]
+# --- Charset / locale ---------------------------------------------------------------
+character-set-server = utf8mb4
+collation-server     = utf8mb4_0900_ai_ci
+# Fixed offset (no timezone tables needed). Vietnam has no DST.
+default-time-zone    = '+07:00'
+
+# --- SQL behaviour: strict, so bad data is rejected instead of silently truncated ----
+sql_mode = ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION
+
+# --- Security -----------------------------------------------------------------------
+bind-address            = 0.0.0.0     # inside the container; exposure is controlled by compose "ports"
+skip-name-resolve                      # authenticate by IP only, no DNS lookups
+mysqlx                  = OFF          # disable the X Protocol port (33060), unused attack surface
+local-infile            = 0            # block LOAD DATA LOCAL INFILE
+secure-file-priv        = NULL         # disable SELECT ... INTO OUTFILE / LOAD_FILE
+require_secure_transport = ON          # TCP clients must use TLS (unix socket stays allowed)
+tls_version             = TLSv1.2,TLSv1.3
+max_connect_errors      = 1000
+
+# --- Durability (full ACID; do not relax unless you accept losing the last transactions) ---
+innodb_flush_log_at_trx_commit = 1
+sync_binlog                    = 1
+innodb_flush_method            = O_DIRECT
+innodb_file_per_table          = 1
+
+# --- Memory / performance -----------------------------------------------------------
+innodb_buffer_pool_size = 1G           # ~50% of the 2 GB container limit
+innodb_redo_log_capacity = 512M
+max_connections         = 200
+thread_cache_size       = 16
+table_open_cache        = 2000
+tmp_table_size          = 64M
+max_heap_table_size     = 64M
+max_allowed_packet      = 64M
+innodb_io_capacity      = 1000         # SSD/NVMe; lower for spinning disks
+
+# --- Binary log (enables point-in-time recovery on top of the daily dumps) ----------
+log_bin                    = binlog
+binlog_expire_logs_seconds = 604800    # 7 days
+max_binlog_size            = 256M
+
+# --- Observability ------------------------------------------------------------------
+performance_schema          = ON
+slow_query_log              = ON
+slow_query_log_file         = /var/lib/mysql/slow.log
+long_query_time             = 1
+log_slow_admin_statements   = ON
+log_error_verbosity         = 2

@@ -1,0 +1,9 @@
+.env
+secrets/*
+!secrets/.gitkeep
+backups/
+
+# The repo root ignores docker-compose.yml and Backup*/ ; this stack's real files must be tracked.
+!docker-compose.yml
+!backup/
+!backup/backup.sh
