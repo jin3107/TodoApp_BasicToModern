@@ -6,9 +6,10 @@
   background: t.$color-page;
 
   .header {
-    height: 60px;
+    height: 56px;
     padding: 0 22px 0 28px;
-    background: t.$color-page;
+    background: color-mix(in srgb, t.$color-page 82%, transparent);
+    backdrop-filter: saturate(150%) blur(12px);
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -43,10 +44,9 @@
 
         .brand-text {
           color: t.$color-text;
-          font-family: t.$font-heading;
           font-weight: 600;
-          font-size: 19px;
-          letter-spacing: 0;
+          font-size: 17px;
+          letter-spacing: -0.02em;
           white-space: nowrap;
         }
       }
@@ -54,26 +54,27 @@
       .main-nav {
         display: flex;
         align-items: center;
-        gap: 30px;
+        gap: 4px;
 
         .main-nav-item {
           display: inline-flex;
           align-items: center;
           line-height: 1;
           font-size: 14px;
-          color: t.$color-text;
-          padding-bottom: 4px;
-          border-bottom: 2px solid transparent;
-          transition: color 0.2s ease, border-color 0.2s ease;
+          font-weight: 500;
+          color: t.$color-text-muted;
+          padding: 8px 12px;
+          border-radius: t.$radius-md;
+          transition: color 0.15s ease, background-color 0.15s ease;
 
           &:hover {
-            color: t.$color-primary;
+            color: t.$color-text;
+            background: color-mix(in srgb, t.$color-text 7%, transparent);
           }
 
           &.active {
-            font-weight: 600;
-            color: t.$color-primary-hover;
-            border-bottom-color: t.$color-primary;
+            color: t.$color-text;
+            background: color-mix(in srgb, t.$color-text 10%, transparent);
           }
         }
       }
@@ -148,8 +149,8 @@
   }
 
   .content {
-    min-height: calc(100vh - 60px);
-    padding-top: 40px;
+    min-height: calc(100vh - 56px);
+    padding-top: 32px;
     background: t.$color-page;
 
     .app-version {

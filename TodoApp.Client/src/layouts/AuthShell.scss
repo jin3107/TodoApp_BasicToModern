@@ -1,5 +1,4 @@
 @use '../scss/tokens' as t;
-@use '../scss/mixins' as m;
 
 .auth-shell {
   min-height: 100vh;
@@ -7,19 +6,35 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 28px;
+  gap: 24px;
   padding: 36px 18px;
   position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background: t.$color-page;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 50% at 50% 0%, color-mix(in srgb, t.$color-primary 20%, transparent), transparent 70%),
+      linear-gradient(to right, color-mix(in srgb, t.$color-text 5%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, t.$color-text 5%, transparent) 1px, transparent 1px);
+    background-size: auto, 48px 48px, 48px 48px;
+    mask-image: radial-gradient(ellipse at 50% 30%, #000 0%, transparent 75%);
+  }
 
   &__theme-toggle {
     position: absolute;
     top: 18px;
     right: 18px;
-    color: t.$color-text;
+    color: t.$color-text-muted;
 
     &:hover {
-      color: t.$color-primary;
+      color: t.$color-text;
     }
   }
 
@@ -27,47 +42,14 @@
     display: flex;
     align-items: center;
     gap: 9px;
-    font-family: t.$font-heading;
     font-weight: 600;
-    font-size: 24px;
+    font-size: 20px;
+    letter-spacing: -0.02em;
     color: t.$color-text;
   }
 
-  &__row {
-    width: min(100%, 1140px);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 40px;
-
-    @include m.respond-down(t.$screen-lg) {
-      flex-direction: column;
-      gap: 24px;
-    }
-  }
-
-  &__image {
-    flex: 1;
-    min-width: 0;
-    max-width: 560px;
-    width: 100%;
-    aspect-ratio: 4 / 3;
-    object-fit: cover;
-    border-radius: t.$radius-md;
-    box-shadow: t.$shadow-card;
-
-    @include m.respond-down(t.$screen-lg) {
-      max-width: 420px;
-    }
-
-    @include m.respond-down(t.$screen-sm) {
-      max-height: 240px;
-      aspect-ratio: auto;
-    }
-  }
-
   &__panel {
-    flex: none;
+    width: 100%;
     display: flex;
     justify-content: center;
   }

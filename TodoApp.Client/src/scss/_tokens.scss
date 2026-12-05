@@ -1,8 +1,9 @@
 $color-primary: var(--color-accent);
 $color-primary-hover: var(--color-accent-700);
-$color-success: var(--color-accent-500);
-$color-warning: var(--color-accent-700);
-$color-danger: var(--color-accent-800);
+$color-on-primary: var(--color-on-accent);
+$color-success: var(--color-success);
+$color-warning: var(--color-warning);
+$color-danger: var(--color-danger);
 
 $accent-100: var(--color-accent-100);
 $accent-300: var(--color-accent-300);
@@ -16,14 +17,15 @@ $color-border: var(--color-divider);
 $color-surface: var(--color-surface);
 $color-page: var(--color-bg);
 
-$radius-sm: 2px;
-$radius-md: 4px;
-$radius-lg: 7px;
-$shadow-card: var(--shadow-md);
-$shadow-card-hover: var(--shadow-lg);
+$radius-sm: 6px;
+$radius-md: 8px;
+$radius-lg: 12px;
+$shadow-card: var(--shadow-sm);
+$shadow-card-hover: var(--shadow-md);
 
-$font-heading: "Plus Jakarta Sans", system-ui, sans-serif;
+$font-heading: "Inter", system-ui, sans-serif;
 $font-body: "Inter", system-ui, sans-serif;
+$font-mono: ui-monospace, "SF Mono", SFMono-Regular, "JetBrains Mono", Menlo, Consolas, monospace;
 
 $screen-sm: 576px;
 $screen-md: 768px;

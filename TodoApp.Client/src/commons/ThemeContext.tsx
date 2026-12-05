@@ -2,6 +2,8 @@ import { createContext, useContext, useMemo, useState, type ReactNode } from "re
 
 export type AppTheme = "light" | "dark";
 
+const STORAGE_KEY = "todoapp-theme";
+
 interface ThemeContextValue {
   theme: AppTheme;
   toggleTheme: () => void;
@@ -9,13 +11,31 @@ interface ThemeContextValue {
 
 const ThemeContext = createContext<ThemeContextValue | undefined>(undefined);
 
+// Dark is the default; only an explicit light choice is persisted.
+const readStoredTheme = (): AppTheme => {
+  try {
+    return localStorage.getItem(STORAGE_KEY) === "light" ? "light" : "dark";
+  } catch {
+    return "dark";
+  }
+};
+
 export const ThemeProvider = ({ children }: { children: ReactNode }) => {
-  const [theme, setTheme] = useState<AppTheme>("light");
+  const [theme, setTheme] = useState<AppTheme>(readStoredTheme);
 
   const value = useMemo<ThemeContextValue>(
     () => ({
       theme,
-      toggleTheme: () => setTheme((t) => (t === "dark" ? "light" : "dark")),
+      toggleTheme: () =>
+        setTheme((current) => {
+          const next: AppTheme = current === "dark" ? "light" : "dark";
+          try {
+            localStorage.setItem(STORAGE_KEY, next);
+          } catch {
+            // Storage unavailable (private mode).
+          }
+          return next;
+        }),
     }),
     [theme],
   );

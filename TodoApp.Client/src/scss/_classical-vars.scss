@@ -1,52 +1,66 @@
+// Dark by default; `data-theme="light"` overrides.
+
 :root {
-  --color-bg: #f3f2f2;
-  --color-surface: #eae9e9;
-  --color-text: #201f1d;
-  --color-text-muted: rgba(32, 31, 29, 0.55);
-  --color-accent: #b68235;
-  --color-accent-2: #ac803e;
-  --color-divider: rgba(32, 31, 29, 0.16);
-
-  --color-neutral-100: #f8f4f4;
-  --color-neutral-200: #eae7e7;
-  --color-neutral-300: #d7d3d3;
-  --color-neutral-800: #444141;
-
-  --color-accent-100: #fff3e4;
-  --color-accent-300: #facb8d;
-  --color-accent-500: #c28d41;
-  --color-accent-700: #7d5411;
-  --color-accent-800: #5a3b0a;
-
-  --shadow-sm: 0 1px 2px rgba(45, 43, 43, 0.14);
-  --shadow-md: 0 3px 10px rgba(45, 43, 43, 0.16);
-  --shadow-lg: 0 12px 32px rgba(45, 43, 43, 0.22);
-
-  color-scheme: light;
-}
-
-:root[data-theme="dark"] {
   color-scheme: dark;
-  --color-bg: #1a1817;
-  --color-surface: #242220;
-  --color-text: #f2f0ee;
-  --color-text-muted: rgba(242, 240, 238, 0.55);
-  --color-divider: rgba(242, 240, 238, 0.16);
 
-  --color-neutral-100: #2c2926;
-  --color-neutral-200: #34302c;
-  --color-neutral-300: #3d3833;
-  --color-neutral-800: #d8d5d5;
+  --color-bg: #09090b;
+  --color-surface: #111113;
+  --color-text: #ececf0;
+  --color-text-muted: rgba(236, 236, 240, 0.6);
+  --color-divider: rgba(255, 255, 255, 0.1);
 
-  --color-accent-100: #3a3020;
-  --color-accent-300: #5c4a2c;
-  --color-accent-500: #dbaf70;
-  --color-accent-700: #f0cf99;
-  --color-accent-800: #f3dfb8;
-  --color-accent: #dbaf70;
-  --color-accent-2: #dbaf70;
+  --color-neutral-100: #17171a;
+  --color-neutral-200: #1f1f23;
+  --color-neutral-300: #2b2b31;
+  --color-neutral-800: #d4d4d8;
+
+  // Accent (indigo); filled controls use --color-on-accent for text.
+  --color-accent: #818cf8;
+  --color-accent-2: #818cf8;
+  --color-on-accent: #0b0b12;
+  --color-accent-100: #1b1c33;
+  --color-accent-300: #3b3f7a;
+  --color-accent-500: #818cf8;
+  --color-accent-700: #a5b4fc;
+  --color-accent-800: #c7d2fe;
+
+  --color-success: #4ade80;
+  --color-warning: #fbbf24;
+  --color-danger: #f87171;
 
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.5);
-  --shadow-md: 0 3px 10px rgba(0, 0, 0, 0.55);
-  --shadow-lg: 0 14px 34px rgba(0, 0, 0, 0.6);
+  --shadow-md: 0 4px 14px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 18px 44px rgba(0, 0, 0, 0.6);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  --color-bg: #fafafa;
+  --color-surface: #ffffff;
+  --color-text: #0f0f12;
+  --color-text-muted: rgba(15, 15, 18, 0.6);
+  --color-divider: rgba(15, 15, 18, 0.1);
+
+  --color-neutral-100: #f4f4f5;
+  --color-neutral-200: #e9e9ec;
+  --color-neutral-300: #d4d4d8;
+  --color-neutral-800: #3f3f46;
+
+  --color-accent: #4f46e5;
+  --color-accent-2: #4f46e5;
+  --color-on-accent: #ffffff;
+  --color-accent-100: #eef0ff;
+  --color-accent-300: #c7cdfb;
+  --color-accent-500: #4f46e5;
+  --color-accent-700: #4338ca;
+  --color-accent-800: #312e81;
+
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-danger: #dc2626;
+
+  --shadow-sm: 0 1px 2px rgba(15, 15, 18, 0.08);
+  --shadow-md: 0 4px 14px rgba(15, 15, 18, 0.08);
+  --shadow-lg: 0 18px 44px rgba(15, 15, 18, 0.14);
 }

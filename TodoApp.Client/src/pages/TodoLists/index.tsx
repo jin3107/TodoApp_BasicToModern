@@ -249,15 +249,20 @@ const TodoLists = () => {
         {collapsed ? (
           <div className="cl-panel cl-panel-collapsed">
             <Tooltip title="Mở danh sách" placement="right">
-              <Button
-                type="text"
-                icon={<MenuUnfoldOutlined />}
+              <button
+                type="button"
+                className="cl-collapsed-btn"
                 aria-label="Mở danh sách"
+                aria-expanded={false}
                 onClick={toggleCollapsed}
-              />
+              >
+                <MenuUnfoldOutlined className="cl-collapsed-toggle" />
+                <FolderOutlined className="cl-collapsed-icon" />
+                <span className="cl-collapsed-label">Danh sách</span>
+                <span className="cl-collapsed-count">{todoLists.length}</span>
+                {selectedList && <span className="cl-collapsed-current">{selectedList.name}</span>}
+              </button>
             </Tooltip>
-            <FolderOutlined className="cl-collapsed-icon" />
-            <span className="cl-collapsed-count">{todoLists.length}</span>
           </div>
         ) : (
         <div className="cl-panel">

@@ -34,25 +34,91 @@
     gap: 4px;
   }
 
-  .cl-panel-collapsed {
-    align-items: center;
-    padding: 12px 6px;
-    gap: 14px;
+  // Doubled selector: `.cl-panel` (declared later) would override padding/gap otherwise.
+  .cl-panel.cl-panel-collapsed {
+    padding: 0;
+    gap: 0;
 
-    @media (max-width: 1023px) {
-      flex-direction: row;
-      justify-content: flex-start;
-      padding: 8px 12px;
+    .cl-collapsed-btn {
+      all: unset;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      width: 100%;
+      padding: 12px 6px;
+      cursor: pointer;
+      color: inherit;
+      border-radius: 12px;
+
+      &:focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: -2px;
+      }
+
+      @media (max-width: 1023px) {
+        flex-direction: row;
+        gap: 10px;
+        min-height: 52px;
+        padding: 10px 14px;
+      }
+    }
+
+    .cl-collapsed-toggle {
+      color: var(--color-accent);
     }
 
     .cl-collapsed-icon {
       font-size: 18px;
       color: var(--color-text-muted, inherit);
+
+      @media (max-width: 1023px) {
+        display: none;
+      }
+    }
+
+    .cl-collapsed-label {
+      display: none;
+
+      @media (max-width: 1023px) {
+        display: inline;
+        font-weight: 600;
+        font-size: 15px;
+      }
     }
 
     .cl-collapsed-count {
       font-size: 12px;
       opacity: 0.7;
+
+      @media (max-width: 1023px) {
+        opacity: 1;
+        min-width: 22px;
+        padding: 1px 8px;
+        text-align: center;
+        border-radius: 999px;
+        background: color-mix(in srgb, var(--color-accent) 20%, transparent);
+        color: var(--color-text);
+        font-weight: 600;
+      }
+    }
+
+    .cl-collapsed-current {
+      display: none;
+
+      @media (max-width: 1023px) {
+        display: block;
+        flex: 1;
+        min-width: 0;
+        text-align: right;
+        font-size: 13px;
+        color: var(--color-accent);
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
     }
   }
 
@@ -62,8 +128,7 @@
     min-height: 0;
     scroll-margin-top: 76px; // sticky header height + breathing room (used when jumping to the items on phones)
 
-    // Phones: once a list is picked, the items panel fills the screen. This also keeps the page tall
-    // enough for the jump-to-items scroll to land even before the items have finished loading.
+    // Keeps the page tall enough for the jump-to-items scroll before items load.
     &.has-selection {
       @media (max-width: 1023px) {
         min-height: calc(100dvh - 90px);
@@ -82,7 +147,7 @@
 
   .cl-panel {
     border: 1px solid var(--color-divider);
-    border-radius: 7px;
+    border-radius: 12px;
     background: var(--color-surface);
     padding: 16px;
     display: flex;
@@ -116,8 +181,6 @@
       .anticon { color: var(--color-accent); flex: none; }
     }
 
-    // Phones: let the list name wrap onto its own row and give the action button the full width,
-    // instead of clipping the title next to the button.
     @media (max-width: 1023px) {
       h2 {
         flex: 1 1 100%;
@@ -126,7 +189,13 @@
         overflow-wrap: anywhere;
       }
 
-      h2 + .ant-btn {
+      h2 + .ant-btn,
+      .cl-panel-title + .ant-btn {
+        flex: 1 1 100%;
+        min-height: 40px;
+      }
+
+      .cl-panel-title {
         flex: 1 1 100%;
       }
     }
@@ -152,7 +221,7 @@
 
   .cl-inline-form {
     border: 1px solid var(--color-accent);
-    border-radius: 4px;
+    border-radius: 10px;
     padding: 14px;
     display: flex;
     flex-direction: column;
@@ -180,13 +249,12 @@
       max-height: none;
     }
 
-    // Phones: keep the lists panel short so the items below stay within reach.
     @media (max-width: 1023px) {
-      max-height: 34vh;
+      max-height: 42vh;
+      overscroll-behavior: contain;
     }
   }
 
-  // Phones: items scroll with the page instead of in a nested scroll area.
   .cl-items-panel .cl-rows.cl-item-cards {
     @media (max-width: 1023px) {
       max-height: none;
@@ -199,16 +267,34 @@
     cursor: pointer;
     padding: 14px;
     border: 1px solid var(--color-divider);
-    border-radius: 4px;
+    border-radius: 10px;
     background: transparent;
     display: flex;
     flex-direction: column;
     gap: 6px;
-    transition: border-color 0.15s ease, background 0.15s ease;
+    transition: border-color 0.15s ease, background 0.15s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    animation: fade-up 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+    @for $i from 1 through 8 {
+      &:nth-child(#{$i}) { animation-delay: #{($i - 1) * 40}ms; }
+    }
+
+    @media (hover: hover) {
+      &:hover:not(.selected) {
+        border-color: color-mix(in srgb, var(--color-accent) 45%, var(--color-divider));
+        transform: translateY(-2px);
+      }
+    }
 
     &.selected {
       border-color: var(--color-accent);
-      background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+      background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+      box-shadow: inset 3px 0 0 var(--color-accent);
+    }
+
+    @media (max-width: 1023px) {
+      padding: 12px 14px;
+      gap: 8px;
     }
 
     .cl-row-title {
@@ -225,6 +311,15 @@
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
+
+        @media (max-width: 1023px) {
+          white-space: normal;
+          display: -webkit-box;
+          -webkit-box-orient: vertical;
+          -webkit-line-clamp: 2;
+          line-clamp: 2;
+          overflow-wrap: anywhere;
+        }
       }
     }
 
@@ -239,6 +334,12 @@
     &:hover .cl-row-actions,
     &:focus-within .cl-row-actions {
       opacity: 1;
+    }
+
+    @media (hover: none) {
+      .cl-row-actions {
+        opacity: 1;
+      }
     }
 
     .cl-row-desc {
@@ -257,8 +358,8 @@
 
     .cl-progress-track {
       flex: 1;
-      height: 6px;
-      border-radius: 3px;
+      height: 4px;
+      border-radius: 2px;
       background: var(--color-neutral-200);
       overflow: hidden;
     }
@@ -266,7 +367,8 @@
     .cl-progress-bar {
       height: 100%;
       background: var(--color-accent);
-      border-radius: 3px;
+      border-radius: 2px;
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .cl-progress-count {
@@ -284,10 +386,16 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
+    @media (max-width: 1023px) {
+      width: 36px !important;
+      height: 36px !important;
+      min-width: 36px;
+    }
   }
 
   .cl-skeleton-block {
-    border-radius: 4px;
+    border-radius: 10px;
     background: linear-gradient(90deg, var(--color-neutral-100) 0%, var(--color-neutral-200) 50%, var(--color-neutral-100) 100%);
     background-size: 440px 100%;
     animation: cl-shimmer 1.3s infinite linear;
@@ -307,7 +415,7 @@
 
   .cl-no-selection {
     border: 1px solid var(--color-divider);
-    border-radius: 7px;
+    border-radius: 12px;
     padding: 54px 18px;
     text-align: center;
     display: flex;
@@ -330,6 +438,6 @@
 }
 
 .cl-toast-notification {
-  border-radius: 4px !important;
+  border-radius: 10px !important;
   font-family: "Inter", system-ui, sans-serif;
 }

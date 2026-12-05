@@ -4,6 +4,7 @@
 .login-page__card {
   width: min(420px, 92vw);
   @include m.card-surface;
+  box-shadow: t.$shadow-card-hover;
 
   .ant-card-body {
     padding: 28px;
