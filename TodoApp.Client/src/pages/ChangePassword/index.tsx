@@ -54,7 +54,10 @@ const ChangePassword = () => {
 
       setOtpSent(true);
       setOtpVerified(false);
-      message.success(result.message || "Đã gửi OTP");
+      message.success(
+        `${result.message || "Đã gửi OTP"}. Nếu không thấy email, hãy kiểm tra thư mục Spam/Thư rác.`,
+        6,
+      );
     } finally {
       setLoading(false);
     }
