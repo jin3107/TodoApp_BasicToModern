@@ -14,7 +14,7 @@ namespace Todo.Models.Configurations
         public void Configure(EntityTypeBuilder<BlacklistedToken> builder)
         {
             builder.ToTable("BlacklistedTokens");
-            builder.Property(x => x.Token).IsRequired().HasMaxLength(500);
+            builder.Property(x => x.Token).IsRequired().HasMaxLength(2048);
         }
     }
 }
