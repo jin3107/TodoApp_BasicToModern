@@ -86,7 +86,10 @@ const Register = () => {
     });
 
     if (result.isSuccess) {
-      message.success(result.message || "Đã gửi lại OTP");
+      message.success(
+        `${result.message || "Đã gửi lại OTP"}. Nếu không thấy email, hãy kiểm tra thư mục Spam/Thư rác.`,
+        6,
+      );
     } else {
       message.error(result.message || "Không thể gửi OTP");
     }
@@ -200,7 +203,7 @@ const Register = () => {
             onFinish={handleVerify}
           >
             <Text className="register-page__notice">
-              Mã OTP đã được gửi đến {registeredEmail}.
+              Mã OTP đã được gửi đến {registeredEmail}. Nếu không thấy email, hãy kiểm tra thư mục Spam/Thư rác.
             </Text>
 
             <Form.Item
