@@ -4,6 +4,7 @@ All notable changes to this project are documented here. See the main [README](R
 
 ## Unreleased
 
+- Switched persistence back to a MySQL-compatible database (Pomelo), tested on TiDB Cloud Starter. `.env.example`, compose files and docs describe MySQL again. Migrations were regenerated for MySQL; existing PostgreSQL databases are not migrated in place.
 - Fixed logout failing with HTTP 500 when the access token is longer than 500 characters: `BlacklistedTokens.Token` is now 2048 characters (new migration `WidenBlacklistedToken`).
 - Web app redesign (dark-first, dev-tool style): new design tokens (dark by default with a light theme toggle that persists), Inter typography with monospace numbers, indigo accent, softer radii, translucent sticky header with pill navigation, restyled Login (no illustration, accent glow background), Todo Lists and Todo Items pages, and theme-adaptive priority/status tags. Other pages inherit the new theme.
 - Mobile Todo Lists page: the collapsed lists bar now shows a "Danh sách" label, the list count and the selected list's name; the selected list has a stronger highlight; long list names wrap to two lines; edit/delete actions are always visible on touch screens and have larger tap targets; the lists area is taller.
