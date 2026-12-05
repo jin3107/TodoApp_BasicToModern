@@ -28,6 +28,8 @@ namespace Todo.Models.Data
         protected override void OnModelCreating(ModelBuilder builder)
         {
             base.OnModelCreating(builder);
+            // TiDB (new collation enabled) rejects Pomelo's default ascii_general_ci for Guid columns.
+            builder.UseGuidCollation("utf8mb4_bin");
             builder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
         }
 
@@ -36,14 +38,15 @@ namespace Todo.Models.Data
             if (!optionsBuilder.IsConfigured)
             {
                 var appSetting = JsonConvert.DeserializeObject<AppSetting>(File.ReadAllText("appsettings.json"));
-                optionsBuilder.UseNpgsql(appSetting!.ConnectionString,
-                    npgsqlOptions =>
+                optionsBuilder.UseMySql(appSetting!.ConnectionString,
+                    new MySqlServerVersion(new Version(8, 0, 11)),
+                    mySqlOptions =>
                     {
-                        npgsqlOptions.CommandTimeout(300);
-                        npgsqlOptions.EnableRetryOnFailure(
+                        mySqlOptions.CommandTimeout(300);
+                        mySqlOptions.EnableRetryOnFailure(
                             maxRetryCount: 3,
                             maxRetryDelay: TimeSpan.FromSeconds(300),
-                            errorCodesToAdd: null
+                            errorNumbersToAdd: null
                         );
                     });
             }
