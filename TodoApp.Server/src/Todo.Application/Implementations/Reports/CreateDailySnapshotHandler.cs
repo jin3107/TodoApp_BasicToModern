@@ -33,7 +33,7 @@ namespace Todo.Application.Implementations.Reports
             var result = new AppResponse<Guid>();
             try
             {
-                var reportResponse = await _getReport.HandleAsync(new TodoItemReportRequest());
+                var reportResponse = await _getReport.HandleSystemWideAsync(new TodoItemReportRequest());
                 if (!reportResponse.IsSuccess || reportResponse.Data == null)
                     return result.BuildError("Failed to generate report for snapshot");
 

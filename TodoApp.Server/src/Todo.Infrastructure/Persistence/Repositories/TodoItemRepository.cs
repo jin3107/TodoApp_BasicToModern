@@ -47,5 +47,8 @@ namespace Todo.Infrastructure.Persistence.Repositories
 
         public async Task<List<TodoItem>> GetAllActiveAsync()
             => await _context.TodoItems.AsNoTracking().Where(t => !t.IsDeleted).ToListAsync();
+
+        public async Task<List<TodoItem>> GetActiveByOwnerAsync(string ownerId)
+            => await _context.TodoItems.AsNoTracking().Where(t => !t.IsDeleted && t.CreatedBy == ownerId).ToListAsync();
     }
 }

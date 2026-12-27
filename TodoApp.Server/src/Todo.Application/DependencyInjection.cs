@@ -4,6 +4,7 @@ using Todo.Application.Implementations.Background;
 using Todo.Application.Implementations.Reports;
 using Todo.Application.Implementations.TodoItems;
 using Todo.Application.Implementations.TodoLists;
+using Todo.Application.Interfaces;
 using Todo.Application.Interfaces.Background;
 using Todo.Application.Interfaces.Cache;
 using Todo.Application.Interfaces.Reports;
@@ -32,6 +33,7 @@ namespace Todo.Application
             services.AddScoped<IGetProgressReportHandler>(sp =>
                 new CachedGetProgressReportHandler(
                     sp.GetRequiredService<GetProgressReportHandler>(),
+                    sp.GetRequiredService<IUserService>(),
                     sp.GetRequiredService<ICacheService>(),
                     sp.GetRequiredService<ILogger<CachedGetProgressReportHandler>>()
                 ));

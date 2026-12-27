@@ -28,7 +28,7 @@ namespace Todo.Application.Implementations.Background
             try
             {
                 _logger.LogInformation("Sending daily report at {Time}", DateTime.Now);
-                var report = await _getReport.HandleAsync(new TodoItemReportRequest());
+                var report = await _getReport.HandleSystemWideAsync(new TodoItemReportRequest());
                 var body = $"""
                     Daily Todo Item Report - {DateTime.Now:dd-MM-yyyy}
 

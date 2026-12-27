@@ -29,7 +29,7 @@ namespace Todo.Application.Implementations.Background
             try
             {
                 _logger.LogInformation("Sending weekly summary at {Time}", DateTime.Now);
-                var report = await _getReport.HandleAsync(new TodoItemReportRequest());
+                var report = await _getReport.HandleSystemWideAsync(new TodoItemReportRequest());
                 var body = BuildWeeklyBody(report.Data);
                 await _emailService.SendEmailAsync(
                     _recipientEmail,
