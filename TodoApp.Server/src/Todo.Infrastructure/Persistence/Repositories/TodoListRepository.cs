@@ -18,7 +18,7 @@ namespace Todo.Infrastructure.Persistence.Repositories
         }
 
         public async Task<TodoList?> GetByIdAsync(Guid id)
-            => await _context.TodoLists.FindAsync(id);
+            => await WithActiveItems().FirstOrDefaultAsync(x => x.Id == id);
 
         public async Task AddAsync(TodoList entity)
         {
@@ -30,13 +30,14 @@ namespace Todo.Infrastructure.Persistence.Repositories
 
         public async Task UpdateAsync(TodoList entity)
         {
-            _context.TodoLists.Update(entity);
+            // Only the list itself: its loaded items must not be written back.
+            _context.Entry(entity).State = EntityState.Modified;
             await _context.SaveChangesAsync();
         }
 
         public async Task<PagedResult<TodoList>> SearchAsync(Expression<Func<TodoList, bool>> predicate, SortByInfo? sortBy, int pageIndex, int pageSize)
         {
-            var query = _context.TodoLists.Where(predicate);
+            var query = WithActiveItems().Where(predicate);
             var totalCount = await query.CountAsync();
 
             var sorted = sortBy != null ? query.ApplySort(sortBy) : query.OrderBy(x => x.Name);
@@ -44,5 +45,9 @@ namespace Todo.Infrastructure.Persistence.Repositories
 
             return new PagedResult<TodoList> { Items = items, TotalCount = totalCount };
         }
+
+        // The item counts in the response are taken from the loaded collection.
+        private IQueryable<TodoList> WithActiveItems()
+            => _context.TodoLists.Include(x => x.TodoItems!.Where(item => item.IsDeleted != true));
     }
 }
