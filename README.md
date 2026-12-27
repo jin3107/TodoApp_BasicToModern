@@ -1,113 +1,65 @@
-# TodoApp Basic To Modern
+<h1 align="center">TodoApp Basic To Modern</h1>
 
-[![.NET](https://img.shields.io/badge/.NET-8.0-512BD4?style=flat-square&logo=dotnet)](https://dotnet.microsoft.com/)
-[![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=111111)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-7-646CFF?style=flat-square&logo=vite&logoColor=ffffff)](https://vite.dev/)
-[![TypeScript](https://img.shields.io/badge/TypeScript-5-3178C6?style=flat-square&logo=typescript&logoColor=ffffff)](https://www.typescriptlang.org/)
-[![MySQL](https://img.shields.io/badge/MySQL-8-4479A1?style=flat-square&logo=mysql&logoColor=ffffff)](https://www.mysql.com/)
-[![Redis](https://img.shields.io/badge/Redis-cache-DC382D?style=flat-square&logo=redis&logoColor=ffffff)](https://redis.io/)
-[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE.txt)
+<p align="center"><b>Quản lý công việc, đi từ CRUD quen thuộc đến một hệ thống gần với thực tế.</b><br>
+Đăng nhập bằng cookie, xác minh email bằng OTP, dashboard báo cáo, Redis cache và job nền Quartz.</p>
 
-A full-stack Todo application that starts with familiar CRUD workflows and grows into a more production-oriented system: cookie-based authentication, OTP email verification, dashboard reporting, Redis caching, Quartz background jobs, Docker deployment, and a modern React interface.
+<p align="center">
+  <a href="https://github.com/jin3107/TodoApp_BasicToModern/actions/workflows/ci.yml"><img src="https://github.com/jin3107/TodoApp_BasicToModern/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <img src="https://img.shields.io/badge/.NET-8-a16207" alt=".NET">
+  <img src="https://img.shields.io/badge/React-19-a16207" alt="React">
+  <img src="https://img.shields.io/badge/Tests-56%20passing-a16207" alt="Tests">
+  <img src="https://img.shields.io/badge/Docker-compose-a16207" alt="Docker">
+  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-MIT-a16207" alt="License"></a>
+</p>
 
-> This is a personal learning project. It is public for reference, but it is not currently maintained as a community contribution project.
+<p align="center"><b>Tiếng Việt</b> · <a href="#chạy-nhanh-bằng-docker">Cài đặt</a> · <a href="#kiến-trúc">Kiến trúc</a> · <a href="CHANGELOG.md">Changelog</a></p>
 
-Full release history: [CHANGELOG.md](CHANGELOG.md). Common issues and fixes: [docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md).
+> [!NOTE]
+> Đây là dự án học tập cá nhân, công khai để tham khảo và hiện không nhận đóng góp.
 
-## Table Of Contents
+<table align="center">
+  <tr>
+    <td align="center" width="25%"><h3>56</h3>test tự động<br><sub>chạy trong CI</sub></td>
+    <td align="center" width="25%"><h3>2</h3>vai trò<br><sub>User và SuperAdmin</sub></td>
+    <td align="center" width="25%"><h3>Clean</h3>Architecture<br><sub>Domain, Application, Infrastructure, API</sub></td>
+    <td align="center" width="25%"><h3>2</h3>image Docker<br><sub>backend và frontend dựng sẵn</sub></td>
+  </tr>
+</table>
 
-- [Features](#features)
-- [Tech Stack](#tech-stack)
-- [Architecture](#architecture)
-- [Project Structure](#project-structure)
-- [Getting Started](#getting-started)
-- [Configuration](#configuration)
-- [Docker](#docker)
-- [API Overview](#api-overview)
-- [Security Notes](#security-notes)
-- [License](#license)
-- [Author](#author)
+## Tính năng
 
-## Features
+- **Todo list và item.** Tìm kiếm, ưu tiên, hạn chót, trạng thái hoàn thành; tạo và sửa ngay trong trang, xóa có hoàn tác.
+- **Dashboard.** Tỉ lệ hoàn thành, việc quá hạn, xu hướng và phân bố ưu tiên, biểu đồ SVG/CSS nhẹ.
+- **Tài khoản.** JWT trong cookie HttpOnly, refresh token xoay vòng, OTP qua email khi đăng ký và đổi mật khẩu.
+- **Phân quyền.** Mỗi người chỉ thấy dữ liệu của mình; SuperAdmin quản lý báo cáo và job.
+- **Chạy nền.** Quartz.NET lo báo cáo, nhắc việc, tổng kết tuần và dọn dẹp dữ liệu.
+- **Cache.** Redis cho báo cáo tốn tài nguyên, tự chuyển sang memory cache khi không có Redis.
+- **Giao diện.** Responsive, sáng/tối, lazy route kèm preload sau đăng nhập.
 
-- Todo list CRUD with search, pagination, and progress counts.
-- Todo item CRUD with priority, due date, completion status, and filtering.
-- Dashboard analytics with completion rate, overdue tasks, trends, and priority distribution.
-- Cookie-based authentication using `AuthToken` and `RefreshToken` HttpOnly cookies.
-- Email OTP flows for account verification and password changes.
-- Fixed OTP verification flow and optimized post-login redirect to the dashboard.
-- Refresh-token rotation and logout support.
-- Role-based authorization for admin-only reports/jobs.
-- Redis-backed caching for expensive report data, with memory-cache fallback.
-- Quartz.NET background jobs for reports, reminders, summaries, and cleanup.
-- Lazy-loaded React routes with authenticated-route preloading for a smoother login experience.
-- Responsive Ant Design UI for mobile, tablet, laptop, and desktop.
-- "Classical" design system: serif headings (Cormorant Garamond) + Lora body text, a single warm-gold accent with a tonal ramp, small consistent border radii, and hairline dividers, applied across the entire app.
-- App-wide light/dark theme toggle.
-- Inline create/edit for todo lists and items (no modals), internal scroll instead of pagination, and undo toasts for item/list deletion.
-- Dashboard and Reports pages rebuilt with lightweight SVG/CSS charts (line, donut, bar) instead of a charting library.
-- Polished Login/Register pages with auth illustrations, compact registration form layout, and route preload hints.
-- Shared SCSS tokens, mixins, and layout utilities for cleaner frontend styling.
-- Docker-ready backend, frontend, MySQL, Redis, and Nginx setup.
+## Kiến trúc
 
-## Tech Stack
+| Lớp | Công nghệ |
+| --- | --- |
+| Backend | ASP.NET Core (.NET 8), C#, ASP.NET Core Identity |
+| Cơ sở dữ liệu | MySQL 8, EF Core Code First |
+| Cache và job | Redis 7, Quartz.NET |
+| Frontend | React 19, TypeScript, Vite, Ant Design, Axios, SCSS |
+| Khác | MailKit, Serilog |
+| Triển khai | Docker Compose, Nginx |
 
-**Frontend**
+```mermaid
+flowchart LR
+  Client[React SPA] --> Nginx --> API[Todo.API]
+  API --> App[Todo.Application] --> Domain[Todo.Domain]
+  Infra[Todo.Infrastructure] -. cài đặt interface .-> App
+  Infra --> MySQL[(MySQL)]
+  Infra --> Redis[(Redis)]
+```
 
-- React 19
-- TypeScript
-- Vite
-- React Router
-- Ant Design
-- Axios
-- Day.js
-- SCSS
+Controller gọi handler trong `Todo.Application`, handler dùng repository interface, `Todo.Infrastructure` cài đặt chúng. Chi tiết: [Architecture](docs/ARCHITECTURE.md) · [Data model](docs/DATA-MODEL.md) · [Cache](docs/CACHE.md) · [Troubleshooting](docs/TROUBLESHOOTING.md)
 
-**Backend**
-
-- .NET 8
-- ASP.NET Core Web API
-- ASP.NET Core Identity
-- Entity Framework Core
-- MySQL
-- Redis / Distributed Cache
-- Quartz.NET
-- MailKit
-- Serilog
-
-**Infrastructure**
-
-- Docker Compose
-- Nginx reverse proxy
-- MySQL 8
-- Redis 7
-
-## Architecture
-
-The backend follows Clean Architecture:
-
-- `Todo.Domain`: entities, enums, value objects. No dependencies on any other project.
-- `Todo.Application`: use-case handlers (auth, todos, reports, background jobs) and repository interfaces (`Interfaces/Repositories/`). Depends only on `Todo.Domain` and `Todo.DTOs`.
-- `Todo.Infrastructure`: EF Core persistence (`Persistence/`: DbContext, entity configurations, migrations, repository implementations), Identity, Redis cache, Quartz jobs, and email. Implements the interfaces defined in `Todo.Application`.
-- `Todo.API`: controllers, composition root (`Program.cs`), middleware configuration, CORS, auth, Swagger.
-- `Todo.DTOs`: request and response contracts.
-- `Todo.Commons`: shared enums and helpers.
-- `MayNghien.Infrastructures`: shared infrastructure helpers (base entity/context, response wrappers, search helpers).
-
-Request flow: Controllers (`Todo.API`) → Handlers (`Todo.Application`) → Repositories (`Todo.Infrastructure`). Repository interfaces stay domain-focused — no `DbSet<T>` or EF Core types leak into `Todo.Application`.
-
-The frontend is feature-oriented:
-
-- `src/routes`: lazy route definitions.
-- `src/routes/preload.ts`: preloads authenticated route chunks from auth pages.
-- `src/pages`: route-level pages.
-- `src/apis`: API wrappers.
-- `src/components`: reusable UI components.
-- `src/commons`: shared frontend utilities and enums.
-- `src/interfaces`: typed request/response contracts.
-- `src/layouts`: shared layout shells.
-
-## Project Structure
+<details>
+<summary><b>Cấu trúc thư mục</b></summary>
 
 ```text
 TodoApp_BasicToModern/
@@ -141,26 +93,36 @@ TodoApp_BasicToModern/
 └── README.md
 ```
 
-## Getting Started
+</details>
 
-### Prerequisites
+## Chạy nhanh bằng Docker
 
-- .NET 8 SDK
-- Node.js 18 or newer
-- MySQL 8
-- Redis 7, optional but recommended for report caching
-- Docker Desktop, optional
+Chỉ cần Docker, không cần mã nguồn hay SDK.
 
-### Backend
+```bash
+curl -o docker-compose.yml https://raw.githubusercontent.com/jin3107/TodoApp_BasicToModern/master/docker-compose.release.yml
+curl -o .env https://raw.githubusercontent.com/jin3107/TodoApp_BasicToModern/master/.env.example
+# sửa .env: mật khẩu, JWT_KEY (openssl rand -base64 48), BOOTSTRAP_ADMIN_*
+docker compose up -d
+```
 
-From the repository root:
+Mở `http://localhost:8080` (đổi bằng `APP_PORT`). Migration tự chạy ở lần khởi động đầu. Cố định phiên bản bằng `TODOAPP_TAG=1.3.1`.
+
+## Chạy trên máy của bạn
+
+Cần .NET 8 SDK, Node 20.19+ và MySQL 8. Redis 7 là tùy chọn.
+
+<details>
+<summary><b>Backend</b></summary>
+
+Từ thư mục gốc:
 
 ```powershell
 cd TodoApp.Server/src
 dotnet restore
 ```
 
-Configure local secrets from `Todo.API`:
+Cấu hình secret trong `Todo.API`:
 
 ```powershell
 cd Todo.API
@@ -173,33 +135,36 @@ dotnet user-secrets set "Bootstrap:AdminEmail" "your-admin-email@example.com"
 dotnet user-secrets set "Bootstrap:AdminPassword" "your-secure-admin-password"
 ```
 
-Optional Redis cache for development:
+Bật Redis cache (tùy chọn):
 
 ```powershell
 dotnet user-secrets set "RedisSettings:Enabled" "true"
 dotnet user-secrets set "ConnectionStrings:RedisConnection" "localhost:6379,abortConnect=false,connectTimeout=5000,syncTimeout=5000,asyncTimeout=5000,connectRetry=3,keepAlive=60"
 ```
 
-Run migrations:
+Chạy migration:
 
 ```powershell
 cd ..
 dotnet ef database update --project Todo.Infrastructure --startup-project Todo.API
 ```
 
-Start the API:
+Chạy API:
 
 ```powershell
 dotnet run --project Todo.API
 ```
 
-Default local API URLs:
+URL mặc định:
 
 - HTTP API: `http://localhost:5133`
 - HTTPS API: `https://localhost:7196`
 - Swagger: `https://localhost:7196/swagger`
 
-### Frontend
+</details>
+
+<details>
+<summary><b>Frontend</b></summary>
 
 ```powershell
 cd TodoApp.Client
@@ -207,13 +172,13 @@ npm install
 npm run dev
 ```
 
-The client defaults to relative API routes. For direct backend calls, create a local `.env` in `TodoApp.Client` if needed:
+Client mặc định gọi đường dẫn tương đối. Muốn gọi thẳng backend thì tạo `.env` trong `TodoApp.Client`:
 
 ```text
 VITE_API_BASE_URL=https://localhost:7196
 ```
 
-During Vite development, `vite.config.ts` proxies these relative routes to `http://localhost:5133`:
+Khi chạy Vite, `vite.config.ts` proxy các đường dẫn sau tới `http://localhost:5133`:
 
 - `/authentication`
 - `/todo-items`
@@ -221,17 +186,20 @@ During Vite development, `vite.config.ts` proxies these relative routes to `http
 - `/reports`
 - `/jobs`
 
-## Configuration
+</details>
 
-Keep real secrets out of Git.
+<details>
+<summary><b>Cấu hình, admin và email</b></summary>
 
-Use these files as templates only:
+Không đưa secret thật vào Git.
+
+Các file sau chỉ là mẫu:
 
 - `.env.example`
 - `docker-compose.yml.example`
 - `nginx/conf.d/todoapp.conf.example`
 
-Create local files when needed:
+Tạo file local khi cần:
 
 ```powershell
 Copy-Item .env.example .env
@@ -239,21 +207,21 @@ Copy-Item docker-compose.yml.example docker-compose.yml
 Copy-Item nginx/conf.d/todoapp.conf.example nginx/conf.d/todoapp.conf
 ```
 
-Recommended local secret storage:
+Nơi nên lưu secret:
 
-- Backend development: `dotnet user-secrets`
-- Docker deployment: `.env`
-- Production server: environment variables or a secret manager
+- Phát triển backend: `dotnet user-secrets`
+- Chạy bằng Docker: `.env`
+- Server production: biến môi trường hoặc secret manager
 
-> `.env` is only read by `docker-compose`. Running the API directly with `dotnet run` never loads it — use `dotnet user-secrets` for local runs, including `EmailSettings:*` (see below).
+> `.env` chỉ được `docker compose` đọc. Chạy `dotnet run` thì dùng `dotnet user-secrets`, kể cả `EmailSettings:*`.
 
 ### Bootstrap Admin
 
-On first login with the email set in `Bootstrap:AdminEmail`, the app auto-creates a `SuperAdmin` account using `Bootstrap:AdminPassword`. Neither value ships in `appsettings.json` or Git — set both via `dotnet user-secrets` locally or `BOOTSTRAP_ADMIN_EMAIL`/`BOOTSTRAP_ADMIN_PASSWORD` in `.env` for Docker. If `Bootstrap:AdminEmail` is unset, bootstrap admin creation is disabled entirely.
+Lần đăng nhập đầu bằng email trong `Bootstrap:AdminEmail`, app tự tạo tài khoản `SuperAdmin` với mật khẩu `Bootstrap:AdminPassword`. Đặt hai giá trị này qua `dotnet user-secrets`, hoặc `BOOTSTRAP_ADMIN_EMAIL`/`BOOTSTRAP_ADMIN_PASSWORD` trong `.env`. Không đặt email thì tính năng này tắt.
 
 ### Gmail SMTP
 
-Gmail requires an App Password, not your normal Gmail password.
+Gmail yêu cầu App Password, không dùng mật khẩu thường.
 
 ```powershell
 dotnet user-secrets set "EmailSettings:SmtpServer" "smtp.gmail.com"
@@ -265,43 +233,31 @@ dotnet user-secrets set "EmailSettings:FromName" "TodoApp"
 dotnet user-secrets set "EmailSettings:RecipientEmail" "recipient@example.com"
 ```
 
-## Docker
+</details>
 
-### Quick start (prebuilt images, only Docker required)
+<details>
+<summary><b>Build Docker từ mã nguồn</b></summary>
 
-No source code or SDK needed. Download two files, fill in `.env`, run:
-
-```bash
-curl -o docker-compose.yml https://raw.githubusercontent.com/jin3107/TodoApp_BasicToModern/master/docker-compose.release.yml
-curl -o .env https://raw.githubusercontent.com/jin3107/TodoApp_BasicToModern/master/.env.example
-# edit .env: set passwords, JWT_KEY (openssl rand -base64 48), BOOTSTRAP_ADMIN_*
-docker compose up -d
-```
-
-Open `http://localhost:8080` (change with `APP_PORT`). Database migrations run automatically on first start. Pin a version with `TODOAPP_TAG=1.3.1`.
-
-### Build from source
-
-Copy examples first:
+Copy file mẫu:
 
 ```powershell
 Copy-Item .env.example .env
 Copy-Item docker-compose.yml.example docker-compose.yml
 ```
 
-Edit `.env`, then start services:
+Sửa `.env` rồi khởi động:
 
 ```powershell
 docker compose up -d
 ```
 
-For local development with only Redis:
+Chỉ chạy Redis để phát triển:
 
 ```powershell
 docker run -d --name todoapp-redis -p 127.0.0.1:6379:6379 redis:7-alpine redis-server --appendonly yes
 ```
 
-Useful commands:
+Lệnh hay dùng:
 
 ```powershell
 docker compose ps
@@ -310,9 +266,23 @@ docker compose logs -f redis
 docker compose down
 ```
 
-## API Overview
+</details>
 
-### Authentication
+### Kiểm thử
+
+```bash
+dotnet test TodoApp.Server/src/src.sln
+```
+
+Test dùng mock, EF Core InMemory và test server, không cần MySQL hay Redis.
+
+## API
+
+
+<details>
+<summary><b>Danh sách endpoint</b></summary>
+
+#### Authentication
 
 | Method | Route | Description |
 | --- | --- | --- |
@@ -324,7 +294,7 @@ docker compose down
 | `POST` | `/authentication/refresh-token` | Refresh auth cookies |
 | `POST` | `/authentication/logout` | Revoke session and clear cookies |
 
-### Todo Lists
+#### Todo Lists
 
 | Method | Route | Description |
 | --- | --- | --- |
@@ -334,7 +304,7 @@ docker compose down
 | `PUT` | `/todo-lists` | Update list |
 | `DELETE` | `/todo-lists/{id}` | Delete list |
 
-### Todo Items
+#### Todo Items
 
 | Method | Route | Description |
 | --- | --- | --- |
@@ -344,7 +314,7 @@ docker compose down
 | `PUT` | `/todo-items` | Update item |
 | `DELETE` | `/todo-items/{id}` | Delete item |
 
-### Reports And Jobs
+#### Reports And Jobs
 
 | Method | Route | Description |
 | --- | --- | --- |
@@ -357,17 +327,8 @@ docker compose down
 | `POST` | `/jobs/resume/{jobName}` | Resume a Quartz job, admin only |
 | `GET` | `/jobs/scheduler/info` | Scheduler info, admin only |
 
-## Security Notes
-
-- Do not commit `.env`, `docker-compose.yml`, `appsettings.Development.json`, SMTP credentials, JWT secrets, database passwords, or bootstrap admin credentials.
-- Rotate any credential that was pasted into chat, terminal logs, or committed history.
-- Use Gmail App Passwords for SMTP.
-- Keep admin-only endpoints behind role checks and network controls.
+</details>
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE.txt).
-
-## Author
-
-Built by Rainy.
+[MIT](LICENSE.txt) · Built by Rainy.
