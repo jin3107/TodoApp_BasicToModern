@@ -7,19 +7,21 @@
   <a href="https://github.com/jin3107/TodoApp_BasicToModern/actions/workflows/ci.yml"><img src="https://github.com/jin3107/TodoApp_BasicToModern/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
   <img src="https://img.shields.io/badge/.NET-8-a16207" alt=".NET">
   <img src="https://img.shields.io/badge/React-19-a16207" alt="React">
-  <img src="https://img.shields.io/badge/Tests-56%20passing-a16207" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-58%20passing-a16207" alt="Tests">
   <img src="https://img.shields.io/badge/Docker-compose-a16207" alt="Docker">
   <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-MIT-a16207" alt="License"></a>
 </p>
 
 <p align="center"><b>Tiếng Việt</b> · <a href="#chạy-nhanh-bằng-docker">Cài đặt</a> · <a href="#kiến-trúc">Kiến trúc</a> · <a href="CHANGELOG.md">Changelog</a></p>
 
+<p align="center"><img src="docs/images/ui-tong-quan.png" alt="Giao diện TodoApp"></p>
+
 > [!NOTE]
 > Đây là dự án học tập cá nhân, công khai để tham khảo và hiện không nhận đóng góp.
 
 <table align="center">
   <tr>
-    <td align="center" width="25%"><h3>56</h3>test tự động<br><sub>chạy trong CI</sub></td>
+    <td align="center" width="25%"><h3>58</h3>test tự động<br><sub>chạy trong CI</sub></td>
     <td align="center" width="25%"><h3>2</h3>vai trò<br><sub>User và SuperAdmin</sub></td>
     <td align="center" width="25%"><h3>Clean</h3>Architecture<br><sub>Domain, Application, Infrastructure, API</sub></td>
     <td align="center" width="25%"><h3>2</h3>image Docker<br><sub>backend và frontend dựng sẵn</sub></td>
@@ -27,6 +29,17 @@
 </table>
 
 ## Tính năng
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/images/ui-danh-sach.png" alt="Quản lý công việc"><br><b>Quản lý công việc</b><br>Danh sách bên trái, công việc bên phải, lọc theo tiêu đề.</td>
+    <td width="50%" valign="top"><img src="docs/images/ui-bao-cao.png" alt="Báo cáo tiến độ"><br><b>Báo cáo tiến độ</b><br>Xu hướng hoàn thành, phân bố ưu tiên và năng suất.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><img src="docs/images/ui-giao-dien-toi.png" alt="Giao diện tối"><br><b>Giao diện tối</b><br>Đổi sáng/tối cho toàn bộ app.</td>
+    <td width="50%" valign="top"><img src="docs/images/ui-dang-nhap.png" alt="Đăng nhập"><br><b>Đăng nhập</b><br>Đăng ký có xác minh email bằng OTP.</td>
+  </tr>
+</table>
 
 - **Todo list và item.** Tìm kiếm, ưu tiên, hạn chót, trạng thái hoàn thành; tạo và sửa ngay trong trang, xóa có hoàn tác.
 - **Dashboard.** Tỉ lệ hoàn thành, việc quá hạn, xu hướng và phân bố ưu tiên, biểu đồ SVG/CSS nhẹ.
