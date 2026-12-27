@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
+using Todo.Application.Interfaces.Repositories;
 using Todo.Models.Data;
 using Todo.Models.Entities;
 
@@ -125,25 +126,22 @@ namespace Todo.API.Extensions
                 {
                     OnMessageReceived = context =>
                     {
-                        string? token = null;
-
-                        var authHeader = context.Request.Headers["Authorization"].FirstOrDefault();
-                        if (!string.IsNullOrEmpty(authHeader) && authHeader.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase))
-                        {
-                            token = authHeader.Substring("Bearer ".Length).Trim();
-                        }
-
-                        if (string.IsNullOrEmpty(token))
-                        {
-                            token = context.Request.Cookies["AuthToken"];
-                        }
-
+                        var token = context.Request.GetAccessToken();
                         if (!string.IsNullOrEmpty(token))
                         {
                             context.Token = token;
                         }
 
                         return Task.CompletedTask;
+                    },
+                    OnTokenValidated = async context =>
+                    {
+                        var blacklist = context.HttpContext.RequestServices
+                            .GetRequiredService<IBlacklistedTokenRepository>();
+                        if (await blacklist.IsBlacklistedAsync(context.Request.GetAccessToken()!))
+                        {
+                            context.Fail("Token has been revoked.");
+                        }
                     }
                 };
             });

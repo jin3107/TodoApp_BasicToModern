@@ -21,7 +21,7 @@ namespace Todo.Application.Tests.TodoItems
         {
             _todoItemRepositoryMock = new Mock<ITodoItemRepository>();
             _userServiceMock = new Mock<IUserService>();
-            _handler = new CreateTodoItemHandler(_todoItemRepositoryMock.Object, _userServiceMock.Object, new Mock<ILogger<CreateTodoItemHandler>>().Object);
+            _handler = new CreateTodoItemHandler(_todoItemRepositoryMock.Object, new Mock<ITodoListRepository>().Object, _userServiceMock.Object, new Mock<ILogger<CreateTodoItemHandler>>().Object);
         }
 
         [Fact]

@@ -37,7 +37,7 @@ namespace Todo.Application.Tests.TodoItems
             var itemId = Guid.NewGuid();
             _todoItemRepositoryMock
                .Setup(s => s.GetByIdAsync(itemId))
-               .ReturnsAsync(new TodoItem { Id = itemId, Title = "Học bài", IsDeleted = false });
+               .ReturnsAsync(new TodoItem { Id = itemId, Title = "Học bài", IsDeleted = false, CreatedBy = "u1" });
 
             var result = await _handler.HandleAsync(itemId);
 

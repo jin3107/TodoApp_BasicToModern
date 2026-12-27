@@ -13,12 +13,14 @@ namespace Todo.Application.Implementations.TodoItems
     public class CreateTodoItemHandler : ICreateTodoItemHandler
     {
         private readonly ITodoItemRepository _todoItemRepository;
+        private readonly ITodoListRepository _todoListRepository;
         private readonly IUserService _userService;
         private readonly ILogger<CreateTodoItemHandler> _logger;
 
-        public CreateTodoItemHandler(ITodoItemRepository todoItemRepository, IUserService userService, ILogger<CreateTodoItemHandler> logger)
+        public CreateTodoItemHandler(ITodoItemRepository todoItemRepository, ITodoListRepository todoListRepository, IUserService userService, ILogger<CreateTodoItemHandler> logger)
         {
             _todoItemRepository = todoItemRepository;
+            _todoListRepository = todoListRepository;
             _userService = userService;
             _logger = logger;
         }
@@ -31,6 +33,16 @@ namespace Todo.Application.Implementations.TodoItems
                 var user = await _userService.GetCurrentUserAsync();
                 if (user == null)
                     return result.BuildError("Unauthorized.");
+
+                if (request.TodoListId is Guid todoListId)
+                {
+                    var todoList = await _todoListRepository.GetByIdAsync(todoListId);
+                    if (todoList == null || todoList.IsDeleted == true)
+                        return result.BuildError("Todo list not found or deleted.");
+
+                    if (!user.Roles.Contains("SuperAdmin") && todoList.CreatedBy != user.Id)
+                        return result.BuildError("Forbidden: you do not own this resource.");
+                }
 
                 var newTask = new TodoItem
                 {

@@ -60,6 +60,7 @@ namespace Todo.Infrastructure
             services.AddScoped<IEmailService, EmailService>();
 
             services.AddScoped<IUserService, UserService>();
+            services.AddSingleton(TimeProvider.System);
 
             services.AddScoped<ILoginHandler, LoginHandler>();
             services.AddScoped<IRegisterHandler, RegisterHandler>();
