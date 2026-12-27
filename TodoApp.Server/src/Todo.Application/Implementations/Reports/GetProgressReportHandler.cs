@@ -9,7 +9,7 @@ using Todo.Application.Mapping;
 
 namespace Todo.Application.Implementations.Reports
 {
-    public class GetProgressReportHandler : IGetProgressReportHandler
+    public class GetProgressReportHandler : IProgressReportBuilder
     {
         private readonly ITodoItemRepository _todoItemRepository;
         private readonly ILogger<GetProgressReportHandler> _logger;
@@ -20,7 +20,7 @@ namespace Todo.Application.Implementations.Reports
             _logger = logger;
         }
 
-        public async Task<AppResponse<TodoItemReportResponse>> HandleAsync(TodoItemReportRequest request)
+        public async Task<AppResponse<TodoItemReportResponse>> BuildAsync(TodoItemReportRequest request, string? ownerId)
         {
             var result = new AppResponse<TodoItemReportResponse>();
             try
@@ -31,7 +31,9 @@ namespace Todo.Application.Implementations.Reports
                 var endDate = (request.EndDate ?? now).Date;
                 var endExclusive = endDate.AddDays(1);
 
-                var activeTasks = await _todoItemRepository.GetAllActiveAsync();
+                var activeTasks = ownerId == null
+                    ? await _todoItemRepository.GetAllActiveAsync()
+                    : await _todoItemRepository.GetActiveByOwnerAsync(ownerId);
 
                 var filtered = activeTasks.Where(t =>
                     (t.CreatedOn.HasValue && t.CreatedOn.Value >= startDate && t.CreatedOn.Value < endExclusive) ||

@@ -29,7 +29,7 @@ namespace Todo.Application.Implementations.Background
         {
             try
             {
-                var reportResponse = await _getReport.HandleAsync(new TodoItemReportRequest());
+                var reportResponse = await _getReport.HandleSystemWideAsync(new TodoItemReportRequest());
                 if (reportResponse?.Data == null)
                 {
                     _logger.LogWarning("Cannot get report data");
