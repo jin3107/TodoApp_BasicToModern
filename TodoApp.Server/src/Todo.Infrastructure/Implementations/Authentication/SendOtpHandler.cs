@@ -9,24 +9,36 @@ using Todo.DTOs.Auth.Responses;
 using Todo.Models.Entities;
 using Todo.Application.Interfaces.Authentication;
 using Todo.Application.Interfaces.Background;
+using Todo.Application.Interfaces.Cache;
 using Todo.Application.Interfaces.Repositories;
 
 namespace Todo.Infrastructure.Implementations.Authentication
 {
     public class SendOtpHandler : ISendOtpHandler
     {
+        private const int MaxSendsPerWindow = 3;
+        private static readonly TimeSpan SendWindow = TimeSpan.FromMinutes(15);
+
+        // Makes the read-then-write on the send history atomic within this instance.
+        private static readonly SemaphoreSlim SendGate = new(1, 1);
+
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly IOtpCodeRepository _otpRepository;
         private readonly IEmailService _emailService;
+        private readonly ICacheService _cache;
+        private readonly TimeProvider _timeProvider;
         private readonly ILogger<SendOtpHandler> _logger;
 
         public SendOtpHandler(UserManager<ApplicationUser> userManager,
             IOtpCodeRepository otpRepository, IEmailService emailService,
+            ICacheService cache, TimeProvider timeProvider,
             ILogger<SendOtpHandler> logger)
         {
             _userManager = userManager;
             _otpRepository = otpRepository;
             _emailService = emailService;
+            _cache = cache;
+            _timeProvider = timeProvider;
             _logger = logger;
         }
 
@@ -39,6 +51,9 @@ namespace Todo.Infrastructure.Implementations.Authentication
                 var user = await _userManager.FindByEmailAsync(email);
                 if (user == null)
                     return result.BuildError("Email address does not exist.");
+
+                if (!await TryRecordSendAsync(email))
+                    return result.BuildError("Too many OTP requests. Please try again later.");
 
                 await _otpRepository.InvalidatePreviousAsync(email, request.Purpose);
 
@@ -71,6 +86,28 @@ namespace Todo.Infrastructure.Implementations.Authentication
             {
                 _logger.LogError(ex, "SendOtp failed");
                 return result.BuildError("An unexpected error occurred. Please try again later.");
+            }
+        }
+
+        private async Task<bool> TryRecordSendAsync(string email)
+        {
+            var key = $"otp-send:{email}";
+            await SendGate.WaitAsync();
+            try
+            {
+                var now = _timeProvider.GetUtcNow();
+                var sends = await _cache.GetAsync<List<DateTimeOffset>>(key) ?? new List<DateTimeOffset>();
+                sends.RemoveAll(sentAt => sentAt <= now - SendWindow);
+                if (sends.Count >= MaxSendsPerWindow)
+                    return false;
+
+                sends.Add(now);
+                await _cache.SetAsync(key, sends, SendWindow);
+                return true;
+            }
+            finally
+            {
+                SendGate.Release();
             }
         }
 

@@ -5,6 +5,7 @@ using Todo.Domain.Enums;
 using Todo.DTOs.Auth.Requests;
 using Todo.DTOs.Auth.Responses;
 using Todo.Models.Entities;
+using Todo.Application.Interfaces;
 using Todo.Application.Interfaces.Authentication;
 using Todo.Application.Interfaces.Repositories;
 
@@ -15,15 +16,17 @@ namespace Todo.Infrastructure.Implementations.Authentication
         private readonly UserManager<ApplicationUser> _userManager;
         private readonly IOtpCodeRepository _otpRepository;
         private readonly IRefreshTokenRepository _refreshTokenRepository;
+        private readonly IUserService _userService;
         private readonly ILogger<ChangePasswordHandler> _logger;
 
         public ChangePasswordHandler(UserManager<ApplicationUser> userManager,
             IOtpCodeRepository otpRepository, IRefreshTokenRepository refreshTokenRepository,
-            ILogger<ChangePasswordHandler> logger)
+            IUserService userService, ILogger<ChangePasswordHandler> logger)
         {
             _userManager = userManager;
             _otpRepository = otpRepository;
             _refreshTokenRepository = refreshTokenRepository;
+            _userService = userService;
             _logger = logger;
         }
 
@@ -32,7 +35,14 @@ namespace Todo.Infrastructure.Implementations.Authentication
             var result = new AppResponse<ChangePasswordResponse>();
             try
             {
+                var currentUser = await _userService.GetCurrentUserAsync();
+                if (currentUser == null)
+                    return result.BuildError("Unauthorized.");
+
                 var email = request.Email.Trim().ToLowerInvariant();
+                if (!string.Equals(email, currentUser.Email, StringComparison.OrdinalIgnoreCase))
+                    return result.BuildError("You can only change the password of your own account.");
+
                 var user = await _userManager.FindByEmailAsync(email);
                 if (user == null)
                     return result.BuildError("User not found.");

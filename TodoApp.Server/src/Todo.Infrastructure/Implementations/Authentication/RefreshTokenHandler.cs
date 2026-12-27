@@ -123,10 +123,12 @@ namespace Todo.Infrastructure.Implementations.Authentication
         {
             var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]!));
             var creds = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
+            // Without a unique id, two sign-ins within the same second produce the same token.
+            var tokenClaims = claims.Append(new Claim(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString()));
             var token = new JwtSecurityToken(
                 _configuration["Jwt:Issuer"],
                 _configuration["Jwt:Audience"],
-                claims,
+                tokenClaims,
                 expires: DateTime.UtcNow.AddSeconds(
                     int.Parse(_configuration["Jwt:AccessTokenExpiresIn"] ?? "3600")),
                 signingCredentials: creds);

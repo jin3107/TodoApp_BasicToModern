@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Todo.API.Extensions;
 using Todo.Commons.Helpers;
 using Todo.DTOs.Auth.Requests;
 using Todo.Application.Interfaces.Authentication;
@@ -123,7 +124,7 @@ namespace Todo.API.Controllers
         public async Task<IActionResult> Logout()
         {
             var refreshToken = Request.Cookies["RefreshToken"] ?? string.Empty;
-            var accessToken = Request.Cookies["AuthToken"] ?? string.Empty;
+            var accessToken = Request.GetAccessToken() ?? string.Empty;
             await _logout.HandleAsync(refreshToken, accessToken);
             DeleteAuthCookies();
             return Ok(new { message = "Logged out successfully." });

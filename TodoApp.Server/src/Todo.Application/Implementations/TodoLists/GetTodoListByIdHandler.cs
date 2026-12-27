@@ -34,6 +34,9 @@ namespace Todo.Application.Implementations.TodoLists
                 if (entity == null || entity.IsDeleted == true)
                     return result.BuildError("Todo list not found or deleted.");
 
+                if (!user.Roles.Contains("SuperAdmin") && entity.CreatedBy != user.Id)
+                    return result.BuildError("Forbidden: you do not own this resource.");
+
                 var response = TodoListMapper.ToResponse(entity);
                 return result.BuildResult(response);
             }

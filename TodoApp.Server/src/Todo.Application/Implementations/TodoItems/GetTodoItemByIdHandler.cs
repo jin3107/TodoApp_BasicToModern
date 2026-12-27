@@ -34,6 +34,9 @@ namespace Todo.Application.Implementations.TodoItems
                 if (task == null || task.IsDeleted == true)
                     return result.BuildError("Item not found or deleted.");
 
+                if (!user.Roles.Contains("SuperAdmin") && task.CreatedBy != user.Id)
+                    return result.BuildError("Forbidden: you do not own this resource.");
+
                 var response = TodoItemMapper.ToResponse(task);
                 return result.BuildResult(response);
             }
